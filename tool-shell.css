@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+html[data-house-tool],html[data-house-tool] body{height:auto!important;min-height:100vh;overflow:visible!important}
+html[data-house-tool] body{display:block!important;margin:0}
+#sh-house-header,#sh-house-footer{box-sizing:border-box;font-family:Manrope,system-ui,sans-serif;background:#101510;color:#eef1e8}
+#sh-house-header{position:relative;z-index:40;border-bottom:1px solid #ffffff15}
+#sh-house-header *{box-sizing:border-box}
+#sh-house-header .sh-header-inner{width:min(1600px,calc(100% - 48px));min-height:88px;margin:auto;display:flex;align-items:center;gap:32px;padding:16px 0}
+#sh-house-header a{color:inherit;text-decoration:none}
+#sh-house-header .sh-brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#sh-house-header .sh-brand img{display:block;width:44px;height:44px;object-fit:cover;border-radius:8px}
+#sh-house-header .sh-brand strong{display:block;font:800 25px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+#sh-house-header .sh-brand small{display:block;color:#a6af9d;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+#sh-house-nav{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:25px;flex:1;flex-wrap:wrap;font-size:13px;font-weight:600;letter-spacing:0}
+#sh-house-nav a:hover,#sh-house-nav a[aria-current],#sh-house-nav summary:hover{color:var(--house-accent)}
+#sh-house-nav details{position:relative}
+#sh-house-nav summary{list-style:none;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
+#sh-house-nav summary::-webkit-details-marker{display:none}
+#sh-house-nav details>div{position:absolute;top:calc(100% + 15px);right:0;min-width:235px;display:grid;gap:4px;padding:10px;background:#1a231a;border:1px solid #ffffff22;border-radius:10px;box-shadow:0 12px 30px #0008}
+#sh-house-nav details>div a{padding:10px;border-radius:6px}
+#sh-house-header #sh-menu{display:none;background:transparent;color:inherit;border:1px solid #ffffff25;border-radius:8px;font-size:22px;padding:5px 12px;min-height:42px}
+#sh-house-header .sh-notice{text-align:center;background:var(--house-accent);color:#101510;padding:8px;font-size:13px}
+#sh-house-footer{margin:0;padding:40px 24px;text-align:center;border-top:1px solid #ffffff18;font-size:13px}
+#sh-house-footer strong{font:700 24px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+#sh-house-footer p{margin:14px auto;color:#a6af9d;max-width:700px}
+#sh-house-footer a{color:var(--house-accent);text-decoration:none}
+#sh-preview{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:100;background:#b5f348;color:#101510;padding:8px 14px;border-radius:99px;font:700 11px Manrope,sans-serif;pointer-events:none}
+/* Release only the main app panes. Dialogs retain their own viewport and scrolling. */
+[data-house-tool=tiers] #filtersSection{max-height:none!important;overflow:visible!important}
+[data-house-tool=tiers] #appLayout{height:auto!important;overflow:visible!important;align-items:flex-start}
+[data-house-tool=tiers] #tiersScrollArea{height:auto!important;overflow:visible!important;min-width:0}
+[data-house-tool=tiers] #tiersContainer{min-width:0!important;max-width:none!important}
+[data-house-tool=tiers] #sidebarBench{height:auto!important;overflow:visible!important;align-self:flex-start}
+[data-house-tool=tiers] #sidebarBench>div,[data-house-tool=tiers] #sidebarBench .drop-zone{flex:none!important;overflow:visible!important}
+[data-house-tool=tiers] .char-card{min-width:0}
+[data-house-tool=tiers] .char-card>span{min-width:0;overflow-wrap:anywhere;white-space:normal}
+[data-house-tool=prestige] body>div.flex-1{overflow:visible!important;height:auto!important;min-height:0}
+[data-house-tool=prestige] body>div.flex-1>div{max-width:none!important}
+[data-house-tool=calendar] body>header{max-width:1600px;margin:auto;padding:16px 24px;justify-content:flex-end}
+[data-house-tool=calendar] body>main{width:100%;max-width:1600px;padding:16px 24px}
+[data-house-tool=calendar] .workspace{max-width:none}
+@media(min-width:1024px) and (max-width:1450px){[data-house-tool=tiers] #sidebarBench{width:260px}[data-house-tool=tiers] #tiersScrollArea{padding:16px}[data-house-tool=tiers] .tier-columns{gap:7px}[data-house-tool=tiers] .char-card{padding:7px;gap:6px}}
+@media(max-width:950px){
+ #sh-house-header .sh-header-inner{width:calc(100% - 28px);min-height:72px;padding:12px 0;gap:12px;flex-wrap:wrap}
+ #sh-house-header .sh-brand{flex:1;min-width:0}#sh-house-header .sh-brand strong{font-size:22px}#sh-house-header .sh-brand img{width:38px;height:38px}
+ #sh-house-header #sh-menu{display:block}#sh-house-nav{display:none;order:3;flex:0 0 100%;align-items:stretch;gap:8px;padding:12px 0;font-size:14px}
+ #sh-house-nav.sh-open{display:flex;flex-direction:column}#sh-house-nav>a,#sh-house-nav summary{padding:10px}
+ #sh-house-nav details>div{position:static;box-shadow:none;margin:6px 0;min-width:0}
+ [data-house-tool=prestige] body>header{padding:14px;gap:12px}[data-house-tool=prestige] body>header>div{flex-wrap:wrap;min-width:0;gap:8px}
+ [data-house-tool=prestige] #prestigeSortSelect{max-width:100%;white-space:normal}
+ [data-house-tool=calendar] body>main{padding:12px}
+}
+
+#sh-house-header #sh-search-open{display:block;background:transparent;color:inherit;border:1px solid #ffffff25;border-radius:8px;font-size:26px;line-height:1;padding:5px 12px;min-height:42px;cursor:pointer}
+#sh-search{box-sizing:border-box;position:fixed;inset:0;width:min(620px,calc(100% - 32px));max-height:80vh;margin:auto;border:1px solid #35442c;border-radius:16px;background:#192019;color:#f4f6ed;padding:24px;font:14px Manrope,sans-serif;overflow:auto;box-shadow:0 24px 80px #000b}
+#sh-search::backdrop{background:#000b;backdrop-filter:blur(4px)}
+#sh-search .sh-search-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:15px}
+#sh-search h2{margin:0;font:700 28px 'Barlow Condensed',sans-serif;color:#f4f6ed}
+#sh-search-close{border:0;background:transparent;color:inherit;font-size:26px;padding:8px;cursor:pointer}
+#sh-search-input{box-sizing:border-box;width:100%;padding:14px;background:#101510;color:inherit;border:1px solid #35442c;border-radius:8px;font:inherit}
+#sh-search-results a{display:block;text-decoration:none;color:inherit;padding:15px 4px;border-bottom:1px solid #35442c}
+#sh-search-results strong{font-weight:700}#sh-search-results small{display:block;color:#a3af9f;margin-top:6px;line-height:1.6}
+#sh-house-footer .sh-footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+/* The calendar hides its own mobile navigation links; keep the house menu available. */
+#sh-house-nav a{display:block}

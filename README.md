@@ -73,3 +73,11 @@ npm run dev
 La página carga el JSON del mismo origen sin caché persistente ni service worker. Se usa una SHA para evitar sobrescribir cambios concurrentes; ante un conflicto, exporta el borrador y carga la versión más reciente antes de volver a publicar. Todas las publicaciones quedan en el historial Git de `data/site.json`.
 
 La tipografía se sirve desde Google Fonts con alternativas de sistema. Los vídeos no cargan YouTube hasta pulsar Reproducir. No se han añadido analíticas ni rastreadores propios.
+
+## Herramientas dentro de la web
+
+Tier list, calendario y prestigio se abren como documentos completos en `tool.html?page=…`, bajo la cabecera y los menús de TheShori House. No utilizan iframe ni un alto fijo: el desplazamiento vertical pertenece a la página. Los diálogos y las tablas anchas conservan su comportamiento habitual.
+
+`native-tool.js` carga la versión publicada de cada aplicación desde una lista fija de tres direcciones propias. Mantiene sus scripts y recursos relativos mediante `base`, por lo que siguen usando los datos de Firebase, el calendario actualizado y sus permisos originales. No copia los datos ni cambia los proyectos originales. Las demás secciones editables se conservan antes y después de la herramienta, con estilos aislados mediante Shadow DOM.
+
+Los enlaces anteriores `#/tier-list`, `#/calendario` y `#/prestigio` siguen funcionando. La vista móvil y los borradores del editor también utilizan esta presentación. Si la fuente no responde se ofrece reintentar, sin sustituir sus datos por una copia antigua.
