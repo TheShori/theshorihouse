@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11T13:00:00.000Z",
+  "settings": {
+    "name": "TheShori's House",
+    "tagline": "TU UNIVERSO MCOC",
+    "accent": "#b5f348",
+    "logo": "assets/shori.webp",
+    "youtube": "https://www.youtube.com/@theshorimcoc",
+    "contact": "https://wa.me/34682689711",
+    "donate": "https://www.paypal.me/theshori",
+    "notice": "Guías, herramientas y comunidad. Todo tu MCOC, en una sola casa.",
+    "footer": "Hecho para invocadores. Por un invocador."
+  },
+  "navigation": [
+    {
+      "id": "nav-home",
+      "label": "Inicio",
+      "url": "#/inicio"
+    },
+    {
+      "id": "nav-tools",
+      "label": "Herramientas",
+      "children": [
+        {
+          "id": "nav-tier",
+          "label": "Tier list",
+          "url": "#/tier-list"
+        },
+        {
+          "id": "nav-prestige",
+          "label": "Prestigio",
+          "url": "#/prestigio"
+        },
+        {
+          "id": "nav-calc",
+          "label": "Calculadora TOP 30",
+          "url": "#/prestigio-calculadora"
+        },
+        {
+          "id": "nav-collect",
+          "label": "Colectivos y recursos",
+          "url": "#/colectivos"
+        }
+      ]
+    },
+    {
+      "id": "nav-cal",
+      "label": "Calendario",
+      "url": "#/calendario"
+    },
+    {
+      "id": "nav-guides",
+      "label": "Guías",
+      "children": [
+        {
+          "id": "nav-runes",
+          "label": "Farmear runas",
+          "url": "#/farmear-runas"
+        },
+        {
+          "id": "nav-doom",
+          "label": "Farmear Doomscrip",
+          "url": "#/farmear-doomscrip"
+        },
+        {
+          "id": "nav-map",
+          "label": "Gesta · Mapa 8",
+          "url": "#/gesta-mapa-8"
+        }
+      ]
+    },
+    {
+      "id": "nav-missions",
+      "label": "Misiones",
+      "url": "#/catalogo-misiones"
+    },
+    {
+      "id": "nav-about",
+      "label": "Sobre TheShori",
+      "url": "#/sobre-theshori"
+    }
+  ],
+  "pages": [
+    {
+      "id": "inicio",
+      "title": "Inicio",
+      "description": "La casa de los invocadores",
+      "blocks": [
+        {
+          "id": "home-hero",
+          "type": "hero",
+          "eyebrow": "MARVEL CONTEST OF CHAMPIONS · EN CASTELLANO",
+          "title": "TU PRÓXIMA",
+          "highlight": "CONQUISTA.",
+          "subtitle": "EMPIEZA EN CASA.",
+          "text": "Guías para superarte. Herramientas para decidir. Una comunidad para compartir cada victoria. Bienvenido a TheShori’s House.",
+          "button": "Explorar herramientas",
+          "url": "#herramientas",
+          "secondary": "Ver el canal",
+          "secondaryUrl": "https://www.youtube.com/@theshorimcoc",
+          "image": "assets/shori.webp",
+          "imageAlt": "Identidad original de TheShori MCOC, guerrero verde y dorado"
+        },
+        {
+          "id": "herramientas",
+          "type": "cards",
+          "eyebrow": "TU EQUIPO FUERA DEL JUEGO",
+          "title": "Menos dudas. Más victorias.",
+          "text": "Tus herramientas de MCOC, siempre a mano.",
+          "items": [
+            {
+              "id": "tool-tier",
+              "title": "Tier list",
+              "text": "Encuentra a tus próximos imprescindibles. Compara campeones y prepara tus ascensos.",
+              "tag": "ELIGE TU EQUIPO",
+              "icon": "trophy",
+              "url": "#/tier-list",
+              "button": "Explorar tier list",
+              "featured": true
+            },
+            {
+              "id": "tool-calendar",
+              "title": "Calendario",
+              "text": "Eventos, personajes y recompensas. Que no se te escape nada.",
+              "tag": "PLANIFICA TU JUEGO",
+              "icon": "calendar",
+              "url": "#/calendario",
+              "button": "Ver calendario"
+            },
+            {
+              "id": "tool-prestige",
+              "title": "Prestigio",
+              "text": "Consulta los valores de tus campeones y calcula tu TOP 30.",
+              "tag": "LLEVA TU CUENTA MÁS LEJOS",
+              "icon": "diamond",
+              "url": "#/prestigio",
+              "button": "Consultar prestigio"
+            },
+            {
+              "id": "tool-collect",
+              "title": "Colectivos y recursos",
+              "text": "Catalizadores, costes de rango y toda la información para crecer.",
+              "tag": "CADA RECURSO CUENTA",
+              "icon": "layers",
+              "url": "#/colectivos",
+              "button": "Ver recursos"
+            }
+          ]
+        },
+        {
+          "id": "home-guides",
+          "type": "cards",
+          "eyebrow": "DIRECTO AL GRANO",
+          "title": "Prepara tu siguiente objetivo.",
+          "text": "Abre la guía, elige tu camino y entra al juego.",
+          "compact": true,
+          "items": [
+            {
+              "id": "guide-runes",
+              "title": "Farmeo de runas",
+              "text": "Organiza tu farmeo y aprovecha las recompensas disponibles.",
+              "tag": "RECURSOS",
+              "icon": "spark",
+              "url": "#/farmear-runas",
+              "button": "Abrir guía"
+            },
+            {
+              "id": "guide-doom",
+              "title": "Doomscrip",
+              "text": "Consulta la guía de farmeo y tu planificador de gastos.",
+              "tag": "PLANIFICACIÓN",
+              "icon": "flame",
+              "url": "#/farmear-doomscrip",
+              "button": "Abrir guía"
+            },
+            {
+              "id": "guide-map",
+              "title": "Gesta · Mapa 8",
+              "text": "Ten a mano la hoja de referencia antes de entrar con tu alianza.",
+              "tag": "ALIANZAS",
+              "icon": "map",
+              "url": "#/gesta-mapa-8",
+              "button": "Abrir guía"
+            }
+          ]
+        },
+        {
+          "id": "home-channel",
+          "type": "feature",
+          "eyebrow": "NOS VEMOS EN YOUTUBE",
+          "title": "El juego cambia. Nosotros lo contamos.",
+          "text": "Guías, análisis de campeones, aperturas y consejos para progresar. Dale al play y acompáñame en la siguiente aventura.",
+          "image": "assets/shori.webp",
+          "imageAlt": "TheShori MCOC · Canal en castellano",
+          "button": "Entrar al canal",
+          "url": "https://www.youtube.com/@theshorimcoc",
+          "secondary": "También en inglés",
+          "secondaryUrl": "https://www.youtube.com/@TheShoriMCOCINEnglish"
+        },
+        {
+          "id": "home-community",
+          "type": "socials",
+          "eyebrow": "AQUÍ JUGAMOS EN EQUIPO",
+          "title": "Más que un juego. Una familia.",
+          "text": "Comparte tu próxima apertura, resuelve dudas y celebra cada victoria con la comunidad.",
+          "items": [
+            {
+              "id": "soc-discord",
+              "title": "Discord",
+              "text": "Tu punto de encuentro",
+              "icon": "discord",
+              "url": "https://discord.gg/8MBvYtfRZE"
+            },
+            {
+              "id": "soc-wa",
+              "title": "Grupo de WhatsApp",
+              "text": "La comunidad, en tu bolsillo",
+              "icon": "chat",
+              "url": "https://chat.whatsapp.com/Bj2Tc5ljKRrHRY75gL1oLi?mode=wwt"
+            },
+            {
+              "id": "soc-twitch",
+              "title": "Twitch",
+              "text": "Nos vemos en directo",
+              "icon": "play",
+              "url": "https://www.twitch.tv/theshori"
+            },
+            {
+              "id": "soc-tiktok",
+              "title": "TikTok",
+              "text": "MCOC en pequeñas dosis",
+              "icon": "music",
+              "url": "https://www.tiktok.com/@theshorimcoc"
+            },
+            {
+              "id": "soc-ig",
+              "title": "Instagram",
+              "text": "El otro lado de TheShori",
+              "icon": "camera",
+              "url": "https://www.instagram.com/theshoriyt/"
+            },
+            {
+              "id": "soc-fb",
+              "title": "Facebook",
+              "text": "Comparte con el grupo",
+              "icon": "users",
+              "url": "https://www.facebook.com/groups/1371300914628119/"
+            }
+          ]
+        },
+        {
+          "id": "home-missions",
+          "type": "banner",
+          "eyebrow": "VAMOS A POR TU SIGUIENTE RETO",
+          "title": "¿Tienes una misión en mente?",
+          "text": "Consulta el catálogo y habla conmigo por WhatsApp.",
+          "button": "Ver catálogo de misiones",
+          "url": "#/catalogo-misiones",
+          "image": "assets/missions.webp"
+        }
+      ]
+    },
+    {
+      "id": "tier-list",
+      "title": "Tier list",
+      "description": "Elige tus próximos imprescindibles.",
+      "blocks": [
+        {
+          "id": "tier-app",
+          "type": "embed",
+          "title": "Tier list de TheShori",
+          "text": "Explora el ranking y prepara tus siguientes ascensos.",
+          "url": "https://theshori.github.io/tierlistmcocnuevo/",
+          "height": 950
+        }
+      ]
+    },
+    {
+      "id": "calendario",
+      "title": "Calendario de eventos",
+      "description": "Tu próxima conquista empieza con un buen plan.",
+      "blocks": [
+        {
+          "id": "calendar-app",
+          "type": "embed",
+          "title": "Agenda del invocador",
+          "text": "El calendario conserva sus actualizaciones automáticas y los horarios de tu zona.",
+          "url": "https://theshori.github.io/calendario-mcoc/",
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "id": "prestigio",
+      "title": "Prestigio",
+      "description": "Cada ascenso cuenta. Compara antes de decidir.",
+      "blocks": [
+        {
+          "id": "prestige-calculator-link",
+          "type": "banner",
+          "title": "¿Cuál es tu prestigio TOP 30?",
+          "text": "Añade tus campeones y calcula una estimación con tu rango, ascensión y singularidad.",
+          "button": "Abrir calculadora",
+          "url": "#/prestigio-calculadora"
+        },
+        {
+          "id": "prestige-app",
+          "type": "embed",
+          "title": "Ranking de prestigio",
+          "text": "Consulta la herramienta de prestigio de TheShori.",
+          "url": "https://theshori.github.io/prestigiomcoc/",
+          "height": 950
+        }
+      ]
+    },
+    {
+      "id": "prestigio-calculadora",
+      "title": "Calculadora TOP 30",
+      "description": "Planifica tus ascensos con una estimación de tu equipo.",
+      "blocks": [
+        {
+          "id": "calc-main",
+          "type": "calculator",
+          "title": "Tu equipo, en números.",
+          "text": "Se conserva el método de estimación de tu calculadora original. Los resultados son orientativos, especialmente en rangos y singularidades sin datos directos.",
+          "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQILymdQjbRiF9pzx9TRkxEqeVaTm2s-3qXJtu0sCs2HyDeXiWCosDh-FF5mEXf-Wu8iHRoDbEaKiB5/pub?output=csv"
+        }
+      ]
+    },
+    {
+      "id": "colectivos",
+      "title": "Colectivos y recursos",
+      "description": "La información que necesitas para hacer crecer tu cuenta.",
+      "blocks": [
+        {
+          "id": "resource-cards",
+          "type": "cards",
+          "title": "Tus hojas de referencia",
+          "text": "Las hojas originales siguen conectadas. Sus cambios se mantienen al día.",
+          "compact": true,
+          "items": [
+            {
+              "id": "res-seven",
+              "title": "Personajes sin 7 estrellas",
+              "text": "Consulta la lista de personajes que aún no están disponibles en esta rareza.",
+              "icon": "star",
+              "url": "#/personajes-sin-7-estrellas",
+              "button": "Consultar hoja"
+            },
+            {
+              "id": "res-rank",
+              "title": "Costes de rango · 6 estrellas",
+              "text": "Prepara los materiales para tu siguiente ascenso.",
+              "icon": "layers",
+              "url": "#/costes-rango",
+              "button": "Consultar hoja"
+            },
+            {
+              "id": "res-basic",
+              "title": "Catalizadores básicos",
+              "text": "Referencia de farmeo para grados 4, 5 y 6.",
+              "icon": "diamond",
+              "url": "#/catalizadores-basicos",
+              "button": "Consultar hoja"
+            },
+            {
+              "id": "res-alpha",
+              "title": "Catalizadores alfa",
+              "text": "Referencia de farmeo para grados 2 y 3.",
+              "icon": "spark",
+              "url": "#/catalizadores-alfa",
+              "button": "Consultar hoja"
+            },
+            {
+              "id": "res-class",
+              "title": "Catalizadores de clase",
+              "text": "Referencia de farmeo para grados 4 y 5.",
+              "icon": "trophy",
+              "url": "#/catalizadores-clase",
+              "button": "Consultar hoja"
+            },
+            {
+              "id": "res-month",
+              "title": "Ascender vs. farmeo mensual",
+              "text": "Pon tus recursos y objetivos en perspectiva.",
+              "icon": "calendar",
+              "url": "#/ascender-farmeo",
+              "button": "Consultar hoja"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farmear-runas",
+      "title": "Farmear runas",
+      "description": "Prepara tu farmeo. Acércate a tu siguiente objetivo.",
+      "blocks": [
+        {
+          "id": "runes-sheet",
+          "type": "embed",
+          "title": "Guía de runas",
+          "url": "https://docs.google.com/spreadsheets/d/1YuKXtlsSuN3EsoeU03fbueXV9fjVBe8ED-JYviYhqRM/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "farmear-doomscrip",
+      "title": "Farmear Doomscrip",
+      "description": "Tu guía de farmeo y planificador de gastos.",
+      "blocks": [
+        {
+          "id": "doom-sheet",
+          "type": "embed",
+          "title": "Doomscrip · Farmeo y gastos",
+          "url": "https://docs.google.com/spreadsheets/d/1ijA2NO9xmUNFdrD97oQ1HGB2JnltDrun5AYyMz4NZzM/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "gesta-mapa-8",
+      "title": "Gesta · Mapa 8",
+      "description": "Entra preparado. Avanza con tu alianza.",
+      "blocks": [
+        {
+          "id": "map-sheet",
+          "type": "embed",
+          "title": "Hoja de referencia · Mapa 8",
+          "url": "https://docs.google.com/spreadsheets/d/1Mk6b03FC58GVBXX48VDhEKU7RL3ab2D4N3spsU7mAjk/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "catalogo-misiones",
+      "title": "Catálogo de misiones",
+      "description": "Cuéntame tu objetivo. Preparamos el siguiente paso.",
+      "blocks": [
+        {
+          "id": "missions-feature",
+          "type": "feature",
+          "eyebrow": "CONTACTO DIRECTO CON THESHORI",
+          "title": "Vamos a por esa misión.",
+          "text": "Descubre las misiones disponibles en el catálogo de WhatsApp. Para consultar precios, disponibilidad o resolver dudas, escríbeme directamente.",
+          "image": "assets/missions.webp",
+          "imageAlt": "Catálogo de misiones de TheShori MCOC",
+          "button": "Abrir catálogo en WhatsApp",
+          "url": "https://wa.me/c/34682689711",
+          "secondary": "Hablar con TheShori",
+          "secondaryUrl": "https://wa.me/34682689711"
+        }
+      ]
+    },
+    {
+      "id": "sobre-theshori",
+      "title": "Ey, soy TheShori.",
+      "description": "Un invocador más. Con muchas ganas de compartir el juego.",
+      "blocks": [
+        {
+          "id": "about-feature",
+          "type": "feature",
+          "eyebrow": "BIENVENIDO A MI CASA",
+          "title": "MCOC se disfruta más en comunidad.",
+          "text": "Soy creador de contenido de Marvel Contest of Champions. En mi canal comparto guías, análisis, tier lists y consejos para progresar: tanto si acabas de empezar como si ya juegas a alto nivel. Esta web reúne las herramientas y recursos que utilizamos como comunidad.",
+          "image": "assets/shori.webp",
+          "imageAlt": "TheShori MCOC",
+          "button": "Conocer el canal",
+          "url": "https://www.youtube.com/@theshorimcoc",
+          "secondary": "Contactar por WhatsApp",
+          "secondaryUrl": "https://wa.me/34682689711"
+        },
+        {
+          "id": "about-support",
+          "type": "banner",
+          "eyebrow": "GRACIAS POR ESTAR AQUÍ",
+          "title": "Ayuda a mantener esta casa.",
+          "text": "Si las guías y herramientas te ayudan, puedes apoyar el proyecto con una aportación voluntaria.",
+          "button": "Apoyar en PayPal",
+          "url": "https://www.paypal.me/theshori"
+        }
+      ]
+    },
+    {
+      "id": "personajes-sin-7-estrellas",
+      "title": "Personajes sin 7 estrellas",
+      "description": "Colectivos y recursos de TheShori",
+      "blocks": [
+        {
+          "id": "personajes-sin-7-estrellas-sheet",
+          "type": "embed",
+          "title": "Personajes sin 7 estrellas",
+          "url": "https://docs.google.com/spreadsheets/d/1q-MmZkldABilTHuIyDahK12Lckxx2uq9PAJCT23ffrs/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "costes-rango",
+      "title": "Costes de rango · 6 estrellas",
+      "description": "Colectivos y recursos de TheShori",
+      "blocks": [
+        {
+          "id": "costes-rango-sheet",
+          "type": "embed",
+          "title": "Costes de rango · 6 estrellas",
+          "url": "https://docs.google.com/spreadsheets/d/1S6tSrGElyTTL4wKRQ8FXs5XNG4vmXBddGdUA4tDcVlM/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "catalizadores-basicos",
+      "title": "Catalizadores básicos",
+      "description": "Colectivos y recursos de TheShori",
+      "blocks": [
+        {
+          "id": "catalizadores-basicos-sheet",
+          "type": "embed",
+          "title": "Catalizadores básicos",
+          "url": "https://docs.google.com/spreadsheets/d/1beh0KVDMlFI5LwbiDdn8iuVyeoRLPlrmNMJ1xERQEI0/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "catalizadores-alfa",
+      "title": "Catalizadores alfa",
+      "description": "Colectivos y recursos de TheShori",
+      "blocks": [
+        {
+          "id": "catalizadores-alfa-sheet",
+          "type": "embed",
+          "title": "Catalizadores alfa",
+          "url": "https://docs.google.com/spreadsheets/d/1st-A3Idrwa06Sa4zbNHUJov9L2_tWbdgbHX0uUv2l4E/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "catalizadores-clase",
+      "title": "Catalizadores de clase",
+      "description": "Colectivos y recursos de TheShori",
+      "blocks": [
+        {
+          "id": "catalizadores-clase-sheet",
+          "type": "embed",
+          "title": "Catalizadores de clase",
+          "url": "https://docs.google.com/spreadsheets/d/1u9mixBxkIEIgwM2HJP7Eu4W1soHXXi_BR5ibZ6evpF0/htmlembed",
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "ascender-farmeo",
+      "title": "Ascender vs. farmeo mensual",
+      "description": "Colectivos y recursos de TheShori",
+      "blocks": [
+        {
+          "id": "ascender-farmeo-sheet",
+          "type": "embed",
+          "title": "Ascender vs. farmeo mensual",
+          "url": "https://docs.google.com/spreadsheets/d/1xS-LQqHKz_Z7PPAFgHE47ZhzR9qo6ql_m6Ydh0FdP8Y/htmlembed",
+          "height": 900
+        }
+      ]
+    }
+  ]
+}

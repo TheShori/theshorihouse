@@ -1,0 +1,7 @@
+// The password and derived key are never stored. This vault is optional and device-local.
+const ITERATIONS=310000;
+const to64=bytes=>btoa(String.fromCharCode(...bytes));
+const from64=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+async function keyFor(password,salt,usage){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITERATIONS},material,{name:'AES-GCM',length:256},false,[usage])}
+export async function sealToken(token,password){if(password.length<12)throw Error('Usa una contraseña de al menos 12 caracteres.');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await keyFor(password,salt,'encrypt');const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(token));return{version:1,salt:to64(salt),iv:to64(iv),ciphertext:to64(new Uint8Array(bytes))}}
+export async function openToken(vault,password){try{if(vault.version!==1)throw Error();const salt=from64(vault.salt),iv=from64(vault.iv);if(salt.length!==16||iv.length!==12||vault.ciphertext.length>5000)throw Error();const key=await keyFor(password,salt,'decrypt');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,from64(vault.ciphertext)))}catch{throw Error('No se pudo desbloquear la conexión. Comprueba tu contraseña.') }}

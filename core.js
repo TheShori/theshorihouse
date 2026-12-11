@@ -1,0 +1,39 @@
+export const DRAFT_KEY='theshori-house-draft-v1';
+export const REPO={owner:'TheShori',name:'theshorihouse',branch:'main',path:'data/site.json'};
+export const BLOCK_TYPES={hero:'Portada',cards:'Tarjetas',feature:'Imagen y texto',socials:'Redes sociales',banner:'Destacado',text:'Texto',embed:'Web u hoja integrada',video:'Vídeo de YouTube',calculator:'Calculadora de prestigio'};
+export const clone=value=>JSON.parse(JSON.stringify(value));
+export const uid=(prefix='b')=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)).slice(0,12);
+export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function safeUrl(value,{image=false,embed=false}={}){
+ if(typeof value!=='string'||value.trim()!==value||/[\x00-\x1f\x7f\\]/.test(value))return '';
+ if(image&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value))return value;
+ if(!embed&&/^#(?:\/[a-z0-9-]+|[a-zA-Z0-9_-]+)?$/.test(value))return value;
+ if(!embed&&/^(?:\.\/)?assets\/[a-zA-Z0-9_./-]+$/.test(value)&&!value.includes('..'))return value;
+ try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return '';if(embed){if(u.protocol!=='https:')return '';const allowed=['theshori.github.io','docs.google.com','www.youtube-nocookie.com'];if(!allowed.includes(u.hostname))return '';if(u.hostname==='theshori.github.io'&&u.pathname.startsWith('/theshorihouse'))return '';}return u.href}catch{return ''}
+}
+export function youtubeEmbed(url){try{let u=new URL(url),id='';if(u.hostname==='youtu.be')id=u.pathname.slice(1);else if(['www.youtube.com','youtube.com','www.youtube-nocookie.com'].includes(u.hostname))id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();return /^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}catch{return ''}}
+export function normalizeSite(value){const s=clone(value);validateSite(s);return s}
+export function validateSite(s){
+ if(!s||s.version!==1||!s.settings||!Array.isArray(s.pages)||!Array.isArray(s.navigation))throw Error('El archivo no tiene el formato de TheShori House.');
+ if(!s.pages.length||s.pages.length>80||s.navigation.length>25)throw Error('Revisa el número de páginas y menús.');
+ if(!/^#[\da-f]{6}$/i.test(s.settings.accent))throw Error('El color debe tener formato hexadecimal, por ejemplo #b5f348.');
+ if(JSON.stringify(s).length>3_000_000)throw Error('El contenido supera 3 MB. Reduce las imágenes o usa sus direcciones web.');
+ const pages=new Set(),ids=new Set();
+ const idCheck=id=>{if(typeof id!=='string'||!id||id.length>100||!/^[a-zA-Z0-9_-]+$/.test(id)||ids.has(id))throw Error('Hay identificadores duplicados o no válidos.');ids.add(id)};
+ for(const page of s.pages){if(!/^[a-z0-9-]{1,70}$/.test(page.id)||pages.has(page.id))throw Error('Cada página debe tener una dirección única.');pages.add(page.id);if(typeof page.title!=='string'||!page.title.trim())throw Error('Todas las páginas necesitan un título.');if(!Array.isArray(page.blocks)||page.blocks.length>100)throw Error('Revisa las secciones de la página.');for(const b of page.blocks){idCheck(b.id);if(!BLOCK_TYPES[b.type])throw Error('Tipo de sección desconocido.');if(b.items){if(!Array.isArray(b.items)||b.items.length>60)throw Error('Demasiadas tarjetas en una sección.');b.items.forEach(x=>idCheck(x.id))}}}
+ if(!pages.has('inicio'))throw Error('La página de inicio es obligatoria.');
+ const nav=(list,depth=0)=>{if(depth>1||!Array.isArray(list)||list.length>30)throw Error('Los submenús admiten un nivel.');for(const n of list){idCheck(n.id);if(!n.label?.trim())throw Error('Todos los menús necesitan un nombre.');if(n.children)nav(n.children,depth+1)}};nav(s.navigation);
+ const walk=(o)=>{if(!o||typeof o!=='object')return;for(const [k,v]of Object.entries(o)){if(['__proto__','constructor','prototype'].includes(k))throw Error('Campo no permitido.');if(typeof v==='string'&&v.length>2_000_000)throw Error('Un campo es demasiado largo.');if(['url','secondaryUrl','youtube','contact','donate'].includes(k)&&v&&!safeUrl(v))throw Error('Hay un enlace no válido. Usa https:// o #/pagina.');if(['image','logo'].includes(k)&&v&&!safeUrl(v,{image:true}))throw Error('La imagen debe ser una URL segura o un archivo de imagen.');if(k==='url'&&typeof v==='string'&&v.startsWith('#/')&&!pages.has(v.slice(2)))throw Error('Un enlace apunta a una página que no existe: '+v);if(typeof v==='object')walk(v)}};walk(s);return true;
+}
+export function moveItem(array,index,delta){const target=index+delta;if(index<0||target<0||target>=array.length)return false;[array[index],array[target]]=[array[target],array[index]];return true}
+export function newBlock(type){const b={id:uid(),type,title:'Tu nueva sección',text:'Escribe aquí el contenido de esta sección.'};if(['cards','socials'].includes(type))b.items=[{id:uid('item'),title:'Nueva tarjeta',text:'Añade una descripción.',icon:'spark',url:'#/inicio',button:'Descubrir'}];if(['hero','feature','banner','text'].includes(type)){b.button='Descubrir';b.url='#/inicio'}if(type==='hero'){b.eyebrow='THESHORI MCOC';b.highlight='TU COMUNIDAD.';b.subtitle='EMPIEZA AQUÍ.'}if(['hero','feature'].includes(type)){b.image='assets/shori.webp';b.imageAlt='TheShori MCOC'}if(type==='embed'){b.url='https://theshori.github.io/calendario-mcoc/';b.height=900}if(type==='video')b.url='';return b}
+export const encodeUTF8=s=>{const bytes=new TextEncoder().encode(s);let out='';for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(out)};
+export const decodeUTF8=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+export class GitHubPublisher{
+ constructor(token,fetcher=globalThis.fetch){this.token=token;this.fetcher=fetcher;this.base=`https://api.github.com/repos/${REPO.owner}/${REPO.name}`;this.sha=null}
+ async request(path,options={}){const res=await this.fetcher(this.base+path,{...options,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+this.token,'X-GitHub-Api-Version':'2022-11-28',...options.headers}});if(!res.ok){const e=new Error(res.status===401?'La clave de GitHub no es válida o ha caducado.':res.status===403?'GitHub no permite esta acción. Comprueba Contents: Read and write y el repositorio seleccionado.':res.status===404?'No se encuentra el repositorio o este token no tiene acceso.':res.status===409||res.status===422?'El contenido cambió en GitHub. Guarda una copia de tu borrador y vuelve a conectar antes de publicar.':'GitHub devolvió un error ('+res.status+'). Tu borrador sigue guardado.');e.status=res.status;throw e}return res.json()}
+ async connect(){const info=await this.request('');if(!info.permissions?.push)throw Error('Esta cuenta no tiene permiso de edición en este repositorio.');return this.read()}
+ async read(){const file=await this.request('/contents/'+REPO.path+'?ref='+REPO.branch);const data=normalizeSite(JSON.parse(decodeUTF8(file.content)));this.sha=file.sha;return data}
+ async publish(site){validateSite(site);if(!this.sha)throw Error('Conecta GitHub antes de publicar.');const current=await this.request('/contents/'+REPO.path+'?ref='+REPO.branch);if(current.sha!==this.sha){const e=new Error('Hay cambios nuevos en GitHub. Exporta tu borrador y vuelve a conectar para evitar sobrescribirlos.');e.status=409;throw e}const content=clone(site);content.updatedAt=new Date().toISOString();const result=await this.request('/contents/'+REPO.path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Actualizar contenido desde el editor de TheShori House',content:encodeUTF8(JSON.stringify(content,null,2)+'\n'),sha:this.sha,branch:REPO.branch})});this.sha=result.content.sha;return{site:content,url:result.commit.html_url,sha:result.commit.sha}}
+ disconnect(){this.token='';this.sha=null}
+}
