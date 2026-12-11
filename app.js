@@ -26,7 +26,7 @@ function render(){
  calculatorCleanup.forEach(fn=>fn());calculatorCleanup=[];
  const hash=decodeURIComponent(location.hash.slice(1));const requested=hash.startsWith('/')?hash.slice(1):'inicio';
  activePage=data.pages.find(p=>p.id===requested);document.documentElement.style.setProperty('--accent',data.settings.accent);
- const s=data.settings;const brand=`${img(s.logo,'','',true)}<span><strong>THESHORI<span style="color:var(--accent)">’S HOUSE</span></strong><small>${esc(s.tagline)}</small></span>`;
+ const s=data.settings;const brand=`${img(s.logo,'','',true)}<span><strong>${esc(s.name)}</strong><small>${esc(s.tagline)}</small></span>`;
  document.title=(activePage?.id==='inicio'?'Tu universo MCOC':activePage?.title||'Página no encontrada')+' · '+s.name;
  document.querySelector('meta[name=description]').content=activePage?.description||s.tagline;
  const content=activePage?(activePage.id==='inicio'?'':`<div class="page-intro"><div class="container"><div class="breadcrumbs"><a href="#/inicio">Inicio</a> / ${esc(activePage.title)}</div><h1>${esc(activePage.title)}</h1><p>${esc(activePage.description)}</p></div></div>`)+activePage.blocks.map(renderBlock).join(''):`<div class="error-box"><h1>No encontramos esa página.</h1><p>Puede que haya cambiado de nombre. Encontrarás las herramientas en el menú.</p><a class="btn" href="#/inicio">Volver al inicio</a></div>`;

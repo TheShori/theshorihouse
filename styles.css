@@ -8,3 +8,6 @@
 /* Lectura cómoda en escritorio y móvil. */
 .tool-card p,.feature-copy p,.text-block p,.page-intro p{font-size:1rem}.section-heading p,.banner-wrap p,.embed-head p{font-size:1rem}.card-tag{font-size:.75rem;letter-spacing:.07em}.card-link{font-size:.875rem}.social-link small{font-size:.875rem}.footer-bottom{font-size:.75rem}.footer-main p,.footer-links{font-size:.875rem}.hero-meta{font-size:.75rem;letter-spacing:.06em}.announcement{font-size:.8125rem}
 @media(max-width:650px){.hero-copy>p{font-size:1rem}.eyebrow{font-size:.75rem}.hero-meta{font-size:.72rem}.cards{grid-template-columns:1fr}.tool-card{min-height:0;padding:24px}.card-icon{position:absolute;right:24px;top:24px}.card-tag{font-size:.75rem;margin:4px 55px 18px 0;min-height:0}.tool-card h3{font-size:2rem;margin-right:45px}.tool-card p,.compact .tool-card p{font-size:1rem}.card-link,.compact .card-link{font-size:.875rem}.compact .card-tag{font-size:.75rem}.section-heading p,.feature-copy p,.page-intro p,.banner-wrap p{font-size:1rem}.footer-bottom{font-size:.75rem}.announcement{font-size:.75rem}}
+
+.brand strong{text-transform:uppercase}
+@media(min-width:951px){.header-inner{height:auto;min-height:88px;padding:18px 0}.nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:14px}.nav a.active:after{bottom:-9px}}
