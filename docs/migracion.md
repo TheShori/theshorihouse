@@ -29,5 +29,5 @@ Revisión de la web de Google Sites: 11 de diciembre de 2026. Se han inventariad
 - Los cambios se guardan en GitHub y tardan lo que dure el despliegue de Pages en aparecer a los visitantes.
 - Las hojas y herramientas existentes siguen dependiendo de sus servicios originales. No se han duplicado sus bases de datos.
 - Los documentos de Google Sheets pueden conservar su desplazamiento interno en móviles; cada panel ofrece un enlace para abrir la herramienta completa.
-- No se cambia DNS, Google Sites, el dominio ni sus contenidos originales.
+- El dominio configurado en GitHub Pages es `www.theshorihouse.com`. Los 11 enlaces del menú anterior tienen redirecciones HTML en este repositorio. La configuración DNS se gestiona por separado en Cloudflare.
 - La configuración de publicación no añade nuevos usuarios, colaboradores ni permisos a otros repositorios.

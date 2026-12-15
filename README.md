@@ -1,6 +1,6 @@
 # TheShori's House
 
-Rediseño de la web de TheShori MCOC, preparado para GitHub Pages. Incluye la web pública, un editor visual, imágenes originales y 17 páginas con las secciones de la web anterior. No modifica `theshorihouse.com` ni contiene un archivo CNAME.
+Rediseño de la web de TheShori MCOC, preparado para GitHub Pages. Incluye la web pública, un editor visual, imágenes originales y 17 páginas con las secciones de la web anterior. El archivo `CNAME` de GitHub Pages contiene `www.theshorihouse.com`.
 
 ## Usar el editor
 
@@ -34,7 +34,7 @@ No compartas el token en el chat ni lo añadas al repositorio. La API de GitHub 
 
 La versión no usa compilación obligatoria ni dependencias JavaScript externas. `.nojekyll` permite servir los archivos directamente. GitHub Free requiere que el repositorio sea público para activar Pages. Cambiar su visibilidad debe autorizarlo el propietario. Si se conserva privado, puede revisarse con un servidor local o un alojamiento privado independiente.
 
-**No cambies el dominio ni añadas CNAME hasta aprobar el rediseño.**
+Conserva `CNAME` y las 11 carpetas del menú anterior al publicar. Cada una contiene un `index.html` que redirige a la sección correspondiente. Por ejemplo, `/tier-list/` abre `/#/tier-list`. La lista completa está en `scripts/legacy-routes.mjs`.
 
 ## Qué se ha conservado
 
