@@ -316,15 +316,14 @@
     },
     {
       "id": "prestigio-calculadora",
-      "title": "Calculadora TOP 30",
-      "description": "Planifica tus ascensos con una estimación de tu equipo.",
+      "title": "Calculadora de prestigio TOP 30",
+      "description": "Ajusta cada campeón y descubre qué 30 aportan más prestigio a tu equipo.",
       "blocks": [
         {
           "id": "calc-main",
           "type": "calculator",
-          "title": "Tu equipo, en números.",
-          "text": "Se conserva el método de estimación de tu calculadora original. Los resultados son orientativos, especialmente en rangos y singularidades sin datos directos.",
-          "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQILymdQjbRiF9pzx9TRkxEqeVaTm2s-3qXJtu0sCs2HyDeXiWCosDh-FF5mEXf-Wu8iHRoDbEaKiB5/pub?output=csv"
+          "title": "",
+          "text": ""
         }
       ]
     },

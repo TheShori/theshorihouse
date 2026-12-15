@@ -41,7 +41,7 @@ Conserva `CNAME` y las 11 carpetas del menú anterior al publicar. Cada una cont
 - Calendario: integración con `https://theshori.github.io/calendario-mcoc/`.
 - Tier list: integración con `https://theshori.github.io/tierlistmcocnuevo/`.
 - Prestigio: integración con `https://theshori.github.io/prestigiomcoc/`.
-- Calculadora TOP 30: reconstruida con la fuente CSV y el método de estimación de la calculadora original. Conserva los rangos y ascensiones; evita duplicar campeones. Los resultados se identifican como orientativos cuando no son valores directos.
+- Calculadora TOP 30 con fichas de 6★ y 7★. Cada curva de Kabam contiene 21 puntos a nivel máximo de rango. Las singularidades intermedias se interpolan linealmente entre puntos contiguos. En 7★ se estima la ascensión como en mcoc.gg y en 6★ se mantiene el prestigio base. La media incluye hasta 30 campeones. Los nombres locales se mantienen por identificador al regenerar los datos con `python3 scripts/update-prestige.py`. Ejecutar `npm test` y revisar las diferencias de `data/prestige/` antes de publicar.
 - Colectivos: seis hojas originales de Google Sheets, con páginas dedicadas.
 - Runas, Doomscrip y Gesta Mapa 8: sus hojas originales, integradas con opción de pantalla completa.
 - Catálogo y contacto: enlaces originales a WhatsApp.
@@ -65,7 +65,7 @@ npm run dev
 - `data/site.json`: contenido, menús y páginas.
 - `app.js`, `styles.css`, `icons.js`: web pública.
 - `core.js`: validación de contenido, URLs y publicación mediante GitHub.
-- `calculator.js`: calculadora, CSV y equipo local.
+- `calculator.js`: calculadora, selección y equipo local.
 - `admin/`: editor visual y conexión cifrada opcional.
 - `tests/`: seguridad de URLs e importación, permisos, conflictos de escritura, cifras de prestigio y cifrado.
 - `docs/migracion.md`: fuentes y límites de la migración.

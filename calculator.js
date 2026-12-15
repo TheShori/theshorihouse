@@ -1,24 +1,302 @@
 import {esc} from './core.js';
+import {icon} from './icons.js';
+
 const KEY='shori-house-top30';
-const states=['r5_a2','r5_a1','r5','r4_a2','r4_a1','r4','r3_a2','r3_a1','r3','r2_a2','r2_a1','r2','r1_a2','r1_a1','r1'];
-const stateLabel=s=>s.toUpperCase().replace('_',' · ');
-const fmt=v=>Math.round(v||0).toLocaleString('es-ES');
-export const normalize=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-export function parseCSV(text){const rows=[];let row=[],value='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){value+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(value);value=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(value);if(row.some(v=>v.trim()))rows.push(row);row=[];value=''}else value+=c}row.push(value);if(row.some(v=>v.trim()))rows.push(row);if(!rows.length)return[];const head=rows.shift().map(h=>normalize(h).replace(/\s+/g,'_'));return rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,(r[i]||'').trim()])))}
-export function estimate(ch,state,sig,baseWeight=88){if(!states.includes(state))return {value:0,estimated:true};let raw=Number(ch[state])||0,estimated=!raw;const [rank,asc]=state.split('_');if(!raw){const ratios={r1:.58,r2:.70,r3:.83,r4:1};raw=rank==='r5'?(Number(ch.r5)||0):((Number(ch.r4)||Number(ch.r5)*.84||0)*ratios[rank]);if(asc){const ref=ch['r4_'+asc]&&ch.r4?'r4':ch['r5_'+asc]&&ch.r5?'r5':null;raw*=ref?ch[ref+'_'+asc]/ch[ref]:(asc==='a1'?1.08:1.16)}}const clamped=Math.max(0,Math.min(200,Number(sig)||0));const base=Math.max(50,Math.min(100,Number(baseWeight)||88))/100;return{value:raw*(base+(1-base)*clamped/200),estimated:estimated||clamped!==200}}
-export function validateRoster(roster){if(!Array.isArray(roster)||roster.length>1000)throw Error('El archivo no contiene un equipo válido.');const seen=new Set();return roster.map(x=>{if(typeof x.name!=='string'||!x.name.trim()||x.name.length>150||!states.includes(x.state)||!Number.isFinite(Number(x.sig))||Number(x.sig)<0||Number(x.sig)>200||seen.has(x.name))throw Error('Revisa los campeones, rangos y singularidades del archivo. No puede haber duplicados.');seen.add(x.name);return{name:x.name,state:x.state,sig:Number(x.sig)}})}
-export function top30(values){const sorted=values.filter(Number.isFinite).sort((a,b)=>b-a).slice(0,30);return sorted.length?sorted.reduce((a,b)=>a+b,0)/sorted.length:0}
-export function initCalculator(root){let cancelled=false,champions=[],roster=[],weight=88;const controller=new AbortController();const $=s=>root.querySelector(s);try{roster=validateRoster(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{}
- root.innerHTML=`<div class="calc-grid"><div class="calc-panel"><h3>Añade un campeón</h3><div class="calc-fields"><label class="field wide">Filtrar por nombre<input data-filter type="search" placeholder="Busca a tu campeón…"></label><label class="field wide">Campeón<select data-champion disabled><option>Cargando datos…</option></select></label><label class="field">Rango y ascensión<select data-state>${states.map(s=>`<option value="${s}" ${s==='r5_a1'?'selected':''}>${stateLabel(s)}</option>`).join('')}</select></label><label class="field">Singularidad (0–200)<input data-sig type="number" value="200" min="0" max="200" step="1"></label></div><div class="calc-actions"><button class="btn" data-add disabled>Añadir a mi equipo</button></div><details class="calc-notice"><summary>Ajuste de estimación</summary><label class="field">Base a singularidad 0 (%)<input data-weight type="number" min="50" max="100" value="88"></label><p>El modelo usa una progresión lineal entre esta base y singularidad 200. R1–R3 se estiman cuando no hay datos directos.</p></details><p data-status class="calc-notice" role="status">Cargando datos originales…</p></div><div class="calc-panel"><h3>Tu equipo de un vistazo</h3><div class="calc-stat"><small>Prestigio TOP 30 · estimación</small><strong data-average>0</strong></div><div class="calc-stat"><small>Mejor campeón</small><strong data-best>0</strong></div><p data-count class="calc-notice">0 campeones añadidos</p><p class="calc-notice">Con menos de 30, el promedio usa únicamente los campeones añadidos. Tu equipo se guarda en este navegador.</p><div class="calc-actions"><button class="btn secondary" data-export>Exportar equipo</button><button class="btn secondary" data-import>Importar equipo</button><input data-file type="file" accept="application/json,.json" hidden></div></div></div><div class="roster"><table><thead><tr><th>Puesto</th><th>Campeón</th><th>Rango / Sig.</th><th>Prestigio</th><th>Acción</th></tr></thead><tbody data-roster></tbody></table></div>`;
- const status=(message,error=false)=>{if(cancelled)return;$('[data-status]').textContent=message;$('[data-status]').classList.toggle('status-error',error)};
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(roster))}catch{status('No se pudo guardar en este navegador. Exporta una copia de tu equipo.',true)}};
- const render=()=>{const rows=roster.map(r=>{const ch=champions.find(c=>c.name===r.name);return {...r,...(ch?estimate(ch,r.state,r.sig,weight):{value:null,estimated:true})}}).sort((a,b)=>(b.value||0)-(a.value||0));const values=rows.filter(r=>r.value!==null).map(r=>r.value);$('[data-average]').textContent=fmt(top30(values));$('[data-best]').textContent=fmt(values[0]);$('[data-count]').textContent=roster.length+' campeones añadidos'+(rows.some(r=>r.value===null)?' · Hay campeones sin datos actuales':'');$('[data-roster]').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${stateLabel(r.state)}<small>Singularidad ${r.sig}</small></td><td>${r.value===null?'Sin datos':fmt(r.value)}<small>${r.estimated?'Estimado':'Dato a singularidad 200'}</small></td><td><button class="danger-btn" data-remove="${esc(r.name)}" aria-label="Quitar ${esc(r.name)}">Quitar</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Añade tu primer campeón para empezar.</td></tr>'};
- const options=()=>{const q=normalize($('[data-filter]').value);const list=champions.filter(x=>normalize(x.name).includes(q));$('[data-champion]').innerHTML=list.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')||'<option value="">Sin resultados</option>'; $ ('[data-add]').disabled=!list.length};
- $('[data-filter]').addEventListener('input',options);
- $('[data-weight]').addEventListener('input',()=>{weight=Number($('[data-weight]').value)||88;render()});
- $('[data-add]').addEventListener('click',()=>{const sig=$('[data-sig]');if(!sig.reportValidity())return;const name=$('[data-champion]').value;if(!name)return;const item={name,state:$('[data-state]').value,sig:Number(sig.value)};const existing=roster.findIndex(x=>x.name===name);if(existing>=0)roster[existing]=item;else roster.push(item);save();render();status(existing>=0?'Campeón actualizado. No se cuenta dos veces.':'Campeón añadido. Equipo guardado.')});
- root.addEventListener('click',e=>{const el=e.target.closest('[data-remove]');if(el){roster=roster.filter(x=>x.name!==el.dataset.remove);save();render()}});
- $('[data-export]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(roster,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='theshori-equipo-top30.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
- $('[data-import]').addEventListener('click',()=>$('[data-file]').click());$('[data-file]').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>500000)throw Error('El archivo es demasiado grande.');const imported=validateRoster(JSON.parse(await file.text()));if(roster.length&&!confirm('¿Sustituir tu equipo actual por el archivo?'))return;roster=imported;save();render();status('Equipo importado.')}catch(e){status(e.message,true)}finally{e.target.value=''}});
- render();(async()=>{try{const response=await fetch(root.dataset.source,{signal:controller.signal,cache:'no-store'});if(!response.ok)throw Error();const rows=parseCSV(await response.text());champions=rows.map(r=>{const obj={name:r.name||r.nombre||''};for(const key of states)obj[key]=Number(String(r[key]||0).replace(/\./g,'').replace(',','.'))||0;return obj}).filter(x=>x.name&&states.some(s=>x[s]>0)).sort((a,b)=>a.name.localeCompare(b.name));if(!champions.length)throw Error();if(cancelled)return;$('[data-champion]').disabled=false;options();render();status(champions.length+' campeones cargados desde tu hoja original.')}catch(e){if(!cancelled)status('No se pudo leer la hoja de datos. Recarga para volver a intentar. Tu equipo guardado se conserva; no se usan cifras de ejemplo.',true)}})();return()=>{cancelled=true;controller.abort()}
+const classes={
+  science:['Científico','#66d88c'], mystic:['Místico','#c398ff'],
+  cosmic:['Cósmico','#71d4ff'], skill:['Hábil','#ff8481'],
+  tech:['Tecnológico','#829dff'], mutant:['Mutante','#ffcf59']
+};
+const fmt=v=>Math.round(v).toLocaleString('es-ES',{useGrouping:'always'});
+const norm=s=>String(s??'').toLowerCase().replaceAll('æ','ae').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const ascMax=(ch,stars)=>stars===6?1:ch.asc;
+const validSig=s=>Number.isInteger(s)&&s>=0&&s<=200;
+
+// Each rank uses its own 21 Kabam samples at max level. Only interpolate within
+// the enclosing interval. Ascension+ rounds after each step, like the ranking.
+export function estimate(ch,{stars,rank,asc,sig}){
+  const curve=ch.ranks[stars]?.[rank];
+  if(!curve||![6,7].includes(stars)||!Number.isInteger(rank)||!validSig(sig)||
+      !Number.isInteger(asc)||asc<0||asc>ascMax(ch,stars))throw Error('Combinación de prestigio no disponible.');
+  const i=Math.floor(sig/10), rem=sig%10;
+  let value=curve[i];
+  if(rem)value=Math.round((value*(10-rem)+curve[i+1]*rem)/10);
+  if(stars===7)for(let a=1;a<=asc;a++)value=Math.round(value*(a===1?1.0799:1.07995)/10)*10;
+  return {value,estimated:!!rem||(stars===7&&asc>0)};
+}
+
+export function top30(values){
+  const sorted=values.filter(Number.isFinite).sort((a,b)=>b-a).slice(0,30);
+  return sorted.length?sorted.reduce((a,b)=>a+b,0)/sorted.length:0;
+}
+
+export function validateRoster(roster,champions){
+  if(!Array.isArray(roster)||roster.length>1000)throw Error('El archivo no contiene un equipo válido.');
+  const seen=new Set();
+  return roster.map(x=>{
+    const legacy=typeof x?.state==='string'&&/^r[1-6](_a[1-4])?$/.test(x.state);
+    const ch=legacy?champions.find(c=>[c.name,c.en].some(n=>norm(n)===norm(x.name))):
+      champions.find(c=>c.id===x?.id);
+    if(!ch)throw Error('Campeón desconocido. Comprueba los nombres del archivo.');
+    const {stars,rank,asc,sig}=legacy?{stars:7,rank:+x.state[1],asc:+(x.state[4]||0),sig:x.sig}:x;
+    const row={id:ch.id,name:ch.name,stars,rank,asc,sig};
+    try{estimate(ch,row)}catch{throw Error('Revisa las estrellas, el rango, la ascensión y la singularidad de '+ch.name+'.')}
+    const key=ch.id+'/'+stars;
+    if(seen.has(key))throw Error('Hay dos copias de '+ch.name+' con las mismas estrellas.');
+    seen.add(key);
+    return row;
+  });
+}
+
+function portrait(ch){
+  const [label,color]=classes[ch.group];
+  const src=`https://summoners-hub.shared.mcoc-cdn.net/production/${ch.id}/portrait/${ch.id}.webp`;
+  return `<span class="pc-face" style="--class:${color}"><b>${esc(ch.name.slice(0,2))}</b><img loading="lazy" alt="" src="${esc(src)}"></span>
+    <span class="pc-name">${esc(ch.name)}<small style="color:${color}">${label}</small></span>`;
+}
+const trash=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></svg>`;
+const option=(v,label,selected,disabled=false)=>`<option value="${v}" ${v===selected?'selected':''} ${disabled?'disabled':''}>${label}</option>`;
+
+export function initCalculator(root){
+  const controller=new AbortController();
+  const {signal}=controller;
+  const $=s=>root.querySelector(s);
+  let roster=[], champions=[], byId, editing=-1, group='', protectOld=false;
+
+  async function load(){
+    root.innerHTML='<p class="loading">Cargando campeones…</p>';
+    try{
+      champions=(await Promise.all(Object.keys(classes).map(async group=>{
+        const res=await fetch(new URL('./data/prestige/'+group+'.json',import.meta.url),{signal});
+        if(!res.ok)throw Error();
+        return (await res.json()).map(ch=>({...ch,group}));
+      }))).flat().sort((a,b)=>a.name.localeCompare(b.name,'es'));
+    }catch{
+      if(signal.aborted)return;
+      root.innerHTML='<p role="alert">No se han podido cargar los campeones. Tu equipo se conserva.</p><button class="btn">Reintentar</button>';
+      $('button').onclick=load;
+      return;
+    }
+    if(signal.aborted)return;
+    byId=new Map(champions.map(ch=>[ch.id,ch]));
+    mount();
+    try{roster=validateRoster(JSON.parse(localStorage.getItem(KEY)||'[]'),champions)}
+    catch(e){
+      protectOld=true;
+      status('No se pudo recuperar el equipo anterior. '+e.message+' Se conserva la copia anterior. Exporta el nuevo equipo para guardarlo.');
+    }
+    render();
+  }
+
+  function mount(){
+    root.innerHTML=`
+    <div class="pc-summary">
+      <div class="pc-result">${icon('trophy')}<div><span>Prestigio global</span><strong data-average aria-live="polite">0</strong></div></div>
+      <div class="pc-progress"><div><b data-count></b><span data-kind></span></div>
+        <div class="pc-meter" aria-hidden="true">${'<i></i>'.repeat(30)}</div>
+        <small data-note></small>
+      </div>
+      <button class="btn" data-add><span aria-hidden="true">＋</span> Añadir campeón</button>
+    </div>
+    <p data-status role="status"></p>
+    <div class="pc-tools">
+      <h2 data-heading></h2>
+      <div><button data-sort>↓ Ordenar por prestigio</button><button data-import>Importar</button>
+      <button data-export>Exportar</button><button data-clear>${trash} Borrar todo</button></div>
+      <input type="file" accept="application/json,.json" hidden data-file>
+    </div>
+    <div data-rows></div>
+    <div data-inline>
+      <div class="pc-picker">
+        <label class="pc-search">${icon('search')}<input type="search" aria-label="Buscar campeón" placeholder="Buscar campeón…" autocomplete="off"></label>
+        <div class="pc-classes">
+          <button data-class="">Todas</button>
+          ${Object.entries(classes).map(([k,[name,color]])=>`<button data-class="${k}" style="--class:${color}">${name}</button>`).join('')}
+        </div>
+        <div class="pc-list"></div>
+      </div>
+    </div>
+    <dialog aria-label="Selección de campeón"><div class="pc-tools"><h2 data-title></h2><button class="icon-btn" data-close aria-label="Cerrar">×</button></div></dialog>
+    <details class="pc-info">
+      <summary>¿Cómo se calcula el prestigio?</summary>
+      <p>La media usa los 30 valores más altos. Si faltan campeones, se promedian solo los que has añadido. Puedes incluir un mismo campeón de 6★ y de 7★ una vez por rareza.</p>
+      <p>Se usa el nivel máximo del rango, sin reliquias ni maestrías. x0 equivale a sin despertar. Las tablas de <a href="https://playcontestofchampions.com/academy/prestige-calculator/" target="_blank" rel="noopener">Kabam</a> van de 10 en 10. En x147 se toma el valor de x140 más el 70 % de la diferencia hasta x150 del mismo campeón, rareza y rango.</p>
+      <p>En 7★ se estima la subida de cada ascensión según el método de <a href="https://mcoc.gg/" target="_blank" rel="noopener">mcoc.gg</a>. En 6★ la ascensión no cambia el prestigio. El símbolo ≈ identifica estimaciones y medias que las incluyen.</p>
+      <p>Tu equipo se guarda en este navegador. Exporta una copia para llevarlo a otro dispositivo.</p>
+    </details>`;
+    root.addEventListener('error',e=>{if(e.target.matches('img'))e.target.remove()},true);
+    const dialog=$('dialog');
+    dialog.onclose=()=>{$('[data-inline]').append($('.pc-picker'));editing=-1};
+    $('[data-close]').onclick=()=>dialog.close();
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+    $('.pc-search input').oninput=filterList;
+    $('.pc-search input').onkeydown=e=>{
+      if(e.key==='Enter'&&!e.isComposing&&$('.pc-list').querySelectorAll('button:enabled').length===1)
+        $('.pc-list button:enabled').click();
+    };
+    $('[data-add]').onclick=()=>{
+      if(roster.length)openPicker(-1);
+      else $('.pc-search input').focus();
+    };
+    $('[data-sort]').onclick=()=>{roster.sort((a,b)=>score(b).value-score(a).value);commit()};
+    $('[data-clear]').onclick=()=>{
+      if(confirm('¿Borrar todos los campeones del equipo?')){roster=[];commit()}
+    };
+    $('[data-export]').onclick=()=>{
+      const url=URL.createObjectURL(new Blob([JSON.stringify(roster,null,2)],{type:'application/json'}));
+      const a=document.createElement('a');
+      a.href=url;a.download='theshori-equipo-top30.json';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    $('[data-import]').onclick=()=>$('[data-file]').click();
+    $('[data-file]').onchange=async e=>{
+      try{
+        const file=e.target.files[0];
+        if(!file)return;
+        if(file.size>500000)throw Error('El archivo es demasiado grande.');
+        const incoming=validateRoster(JSON.parse(await file.text()),champions);
+        if(signal.aborted||((roster.length||protectOld)&&!confirm('¿Sustituir tu equipo guardado por el archivo?')))return;
+        roster=incoming;protectOld=false;commit();
+      }catch(err){status(err.message)}finally{e.target.value=''}
+    };
+    root.addEventListener('click',e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-class')){group=b.dataset.class;filterList()}
+      if(b.dataset.pick)choose(byId.get(b.dataset.pick));
+      if(b.hasAttribute('data-edit'))openPicker(+b.closest('[data-index]').dataset.index);
+      if(b.hasAttribute('data-remove')){roster.splice(+b.closest('[data-index]').dataset.index,1);commit()}
+    });
+    $('[data-rows]').oninput=e=>{
+      const el=e.target;
+      if(!el.matches('[data-sig]'))return;
+      const i=+el.closest('[data-index]').dataset.index;
+      if(!validSig(el.valueAsNumber)){
+        el.setAttribute('aria-invalid','true');
+        status('Escribe un número entero de 0 a 200. Se mantiene la última singularidad válida.');
+        return;
+      }
+      el.removeAttribute('aria-invalid');
+      roster[i].sig=el.valueAsNumber;
+      save();recalculate();
+    };
+    $('[data-rows]').addEventListener('focusout',e=>{
+      if(!e.target.matches('[data-sig]'))return;
+      e.target.value=roster[+e.target.closest('[data-index]').dataset.index].sig;
+      e.target.removeAttribute('aria-invalid');
+      if(!protectOld&&$('[data-status]').textContent.startsWith('Escribe'))status('');
+    });
+    $('[data-rows]').onchange=e=>{
+      const k=e.target.dataset.field;
+      if(!k)return;
+      const el=e.target.closest('[data-index]'), i=+el.dataset.index;
+      const row=roster[i];
+      row[k]=+e.target.value;
+      if(k==='stars'){
+        row.rank=Math.min(row.rank,Object.keys(byId.get(row.id).ranks[row.stars]).length);
+        row.asc=0;
+      }
+      save();
+      el.outerHTML=rowHTML(row,i);
+      recalculate();
+      $(`[data-index="${i}"] [data-field="${k}"]`).focus({preventScroll:true});
+    };
+  }
+
+  function status(msg){$('[data-status]').textContent=msg}
+  function save(){
+    if(protectOld)return;
+    try{localStorage.setItem(KEY,JSON.stringify(roster));status('')}
+    catch{status('No se pudo guardar en este navegador. Exporta una copia.')}
+  }
+  function commit(){save();render()}
+  function available(ch,index){
+    return [7,6].filter(s=>ch.ranks[s]&&!roster.some((r,i)=>i!==index&&r.id===ch.id&&r.stars===s));
+  }
+  function openPicker(i){
+    editing=i;
+    const dialog=$('dialog');
+    $('[data-title]').textContent=i===-1?'Añadir campeón':'Cambiar campeón';
+    dialog.append($('.pc-picker'));
+    resetPicker();
+    dialog.showModal();
+    $('.pc-search input').focus();
+  }
+  function resetPicker(){group='';$('.pc-search input').value='';filterList()}
+  function filterList(){
+    const q=norm($('.pc-search input').value);
+    for(const b of root.querySelectorAll('[data-class]'))b.setAttribute('aria-pressed',String(group===b.dataset.class));
+    const list=$('.pc-list');
+    list.innerHTML=champions.filter(ch=>(!group||group===ch.group)&&
+      [ch.name,ch.en,ch.id].some(name=>norm(name).includes(q))).map(ch=>{
+      const stars=available(ch,editing);
+      return `<button data-pick="${esc(ch.id)}" ${stars.length?'':'disabled'}>${portrait(ch)}
+        <small>${stars.length?stars.join('★ · ')+'★':'En equipo'}</small></button>`;
+    }).join('')||'<p>Sin resultados. Prueba otro nombre o clase.</p>';
+    list.scrollTop=0;
+  }
+  function choose(ch){
+    const choices=available(ch,editing);
+    if(!choices.length)return;
+    const prev=roster[editing];
+    const stars=choices.includes(prev?.stars)?prev.stars:choices[0];
+    const row={id:ch.id,name:ch.name,stars,rank:Math.min(prev?.rank??5,Object.keys(ch.ranks[stars]).length),
+      asc:prev?.stars===stars?Math.min(prev.asc,ascMax(ch,stars)):0,sig:prev?.sig??200};
+    const i=prev?editing:roster.length;
+    roster[i]=row;
+    if($('dialog').open)$('dialog').close();
+    commit();
+    const el=$(`[data-index="${i}"]`);
+    el.scrollIntoView({block:'nearest'});
+    el.querySelector('[data-edit]').focus({preventScroll:true});
+  }
+  function rowHTML(row,i){
+    const ch=byId.get(row.id), {stars,rank,asc,sig}=row;
+    const choices=available(ch,i);
+    const select=(title,field,options,disabled=false)=>`<label><span>${title}</span>
+      <select aria-label="${title} de ${esc(ch.name)}" data-field="${field}" ${disabled?'disabled':''}>${options.join('')}</select></label>`;
+    const max=ascMax(ch,stars);
+    return `<div class="pc-row" data-index="${i}">
+      <button class="pc-champ" data-edit aria-label="Cambiar ${esc(ch.name)}"><span data-place></span>${portrait(ch)}${icon('chevron')}</button>
+      ${select('Estrellas','stars',[7,6].filter(s=>ch.ranks[s]).map(s=>option(s,s+'★',stars,!choices.includes(s))))}
+      ${select('Rango','rank',Object.keys(ch.ranks[stars]).reverse().map(r=>option(+r,'R'+r,rank)))}
+      ${select('Ascensión','asc',Array.from({length:max+1},(_,a)=>option(a,a?'Asc. '+a:'Base',asc)),!max)}
+      <label><span>Singularidad</span><input aria-label="Singularidad de ${esc(ch.name)}" data-sig type="number" step="1" min="0" max="200" inputmode="numeric" value="${sig}"></label>
+      <div class="pc-value"><span>Prestigio</span><strong data-score></strong></div>
+      <button data-remove aria-label="Quitar ${esc(ch.name)}">${trash}</button>
+      ${stars===6&&asc?'<small>La ascensión de 6★ no cambia el prestigio.</small>':''}
+    </div>`;
+  }
+  function render(){
+    const empty=!roster.length;
+    $('[data-heading]').textContent=empty?'Elige tu primer campeón':'Mi equipo · '+roster.length;
+    for(const b of root.querySelectorAll('[data-clear],[data-sort],[data-export]'))b.hidden=empty;
+    $('[data-inline]').hidden=!empty;
+    $('[data-rows]').innerHTML=roster.map(rowHTML).join('');
+    if(empty){editing=-1;resetPicker()}
+    recalculate();
+  }
+  function score(r){return estimate(byId.get(r.id),r)}
+  function recalculate(){
+    const rows=roster.map((r,i)=>({...score(r),i})).sort((a,b)=>b.value-a.value);
+    const included=rows.slice(0,30);
+    const estimated=included.some(r=>r.estimated);
+    $('[data-average]').textContent=(estimated?'≈ ':'')+fmt(top30(included.map(r=>r.value)));
+    $('[data-count]').textContent=included.length+' / 30 campeones';
+    $('[data-kind]').textContent=rows.length<30?'Media provisional':'TOP 30';
+    $('[data-note]').textContent=rows.length>30?'Los puestos a partir del 31 quedan fuera de la media.':
+      rows.length?'≈ Estimación · x0 sin despertar · x200 máximo':'Elige un campeón para empezar. Puedes añadir más de 30.';
+    root.querySelectorAll('.pc-meter i').forEach((el,i)=>el.classList.toggle('filled',i<included.length));
+    const elements=$('[data-rows]').children;
+    rows.forEach(({i,value,estimated},position)=>{
+      const el=elements[i];
+      el.classList.toggle('pc-out',position>=30);
+      el.querySelector('[data-place]').textContent='#'+(position+1);
+      const output=el.querySelector('[data-score]');
+      output.textContent=(estimated?'≈ ':'')+fmt(value);
+      output.title=estimated?'Estimación':'Valor de Kabam';
+    });
+  }
+  load();
+  return ()=>controller.abort();
 }

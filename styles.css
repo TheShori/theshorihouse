@@ -11,3 +11,126 @@
 
 .brand strong{text-transform:uppercase}
 @media(min-width:951px){.header-inner{height:auto;min-height:88px;padding:18px 0}.nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:14px}.nav a.active:after{bottom:-9px}}
+
+/* Calculadora de prestigio */
+main:has(.calculator) .page-intro{padding:30px 0 24px}
+main:has(.calculator) .breadcrumbs{margin-bottom:14px}
+main:has(.calculator) .page-intro h1{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:10px}
+main:has(.calculator) .page-intro p{max-width:none;margin:0}
+.section:has(.calculator){padding:8px 0 56px;border:none}
+.calculator{font-size:.92rem;font-variant-numeric:tabular-nums;--edge:1px solid var(--line)}
+.calculator [hidden]{display:none!important}
+.calculator svg{width:20px;height:20px;flex-shrink:0}
+.calculator button:not(.btn){color:inherit;background:transparent;border:0}
+.calculator button:disabled,.calculator select:disabled{cursor:default}
+.calculator button:not(.btn):hover:enabled{color:var(--accent)}
+.pc-summary,.pc-tools,.pc-result,.pc-progress>div,.pc-tools>div,.pc-search,.pc-classes,.pc-champ,.pc-list button,.pc-tools button{display:flex;align-items:center}
+.pc-summary{gap:clamp(16px,5vw,76px);border:1px solid #495e30;background:linear-gradient(112deg,#293e18,#192515 60%,#1d2915);padding:26px 32px;border-radius:16px}
+.pc-result{gap:18px;min-width:245px}
+.pc-result svg{width:52px;height:52px;color:var(--accent);stroke-width:1.35}
+.pc-result span,.pc-row label>span,.pc-value span{text-transform:uppercase;letter-spacing:.08em;font-size:.73rem;font-weight:800}
+.pc-result strong{display:block;color:var(--accent);font:800 3.75rem/1 var(--display);white-space:nowrap}
+.pc-progress{flex:1}
+.pc-progress>div{justify-content:space-between;gap:8px}
+.pc-progress span,.pc-progress small,.pc-row label>span,.pc-value span,.pc-list button>small,.pc-info{color:#bac7b3}
+.pc-progress span,.pc-progress small{font-size:.8rem}
+.pc-progress .pc-meter{gap:4px;margin:12px 0 8px}
+.pc-meter i{flex:1;height:10px;border-radius:2px;background:#455537}
+.pc-meter .filled{background:var(--accent)}
+.pc-summary .btn span{font-size:1.2rem;line-height:1}
+.pc-tools{justify-content:space-between;margin:26px 0 16px;flex-wrap:wrap;gap:10px}
+.pc-tools h2{margin:0;font:700 2rem/1.1 var(--display)}
+.pc-tools>div{gap:6px;flex-wrap:wrap}
+.pc-tools button,.pc-classes button{font-weight:700;font-size:.82rem;padding:10px 12px;border-radius:7px;gap:6px}
+.calculator .pc-tools button,.calculator .pc-classes button{border:var(--edge);background:var(--panel)}
+.pc-tools [data-clear] svg{width:15px;height:15px}
+.pc-search{gap:10px;border:1px solid #46533e;border-radius:9px;padding:0 16px;background:#131a12;color:var(--muted)}
+.pc-search input{border:0;background:transparent;color:var(--text);outline:none;width:100%;height:50px;font-size:1rem}
+.pc-search:focus-within{border-color:var(--accent)}
+.pc-classes{margin:14px 0 18px;gap:8px;flex-wrap:wrap;--class:var(--accent)}
+.calculator .pc-classes button{color:var(--class);border-color:color-mix(in srgb,var(--class) 36%,transparent)}
+.calculator .pc-classes button[aria-pressed=true],.calculator .pc-classes button:hover:enabled{color:#101510;background:var(--class)}
+.pc-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;overflow-y:auto;max-height:490px;padding:3px 6px 6px 3px;scrollbar-color:#58684d transparent}
+.calculator .pc-list button,.pc-row{background:var(--panel);border:var(--edge);border-radius:11px;padding:12px}
+.pc-list button,.pc-champ{text-align:left;gap:12px;min-width:0}
+.calculator .pc-list button:hover:enabled{border-color:var(--accent);background:#24331c}
+.pc-list button>small{font-size:.73rem;white-space:nowrap}
+.pc-name{font-weight:800;line-height:1.3;flex:1;overflow-wrap:anywhere;min-width:0}
+.pc-name small{display:block;font-weight:600;margin-top:4px}
+.pc-face{width:46px;aspect-ratio:1;border-radius:9px;position:relative;overflow:hidden;flex-shrink:0;background:#10150f;border:1px solid var(--class);display:grid;place-items:center}
+.pc-face b{font:700 1.3rem var(--display);text-transform:uppercase;color:var(--class)}
+.pc-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#10150f}
+.calculator dialog{width:min(850px,calc(100% - 24px));max-height:92dvh;padding:22px}
+.calculator dialog .pc-tools{margin:0 0 18px}
+.calculator dialog .pc-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height: min(52dvh,520px)}
+body:has(.calculator dialog[open]){overflow:hidden}
+.pc-row{display:grid;grid-template-columns:minmax(210px,1fr) 9% 9% 12% 12% 12% 40px;gap:12px;align-items:center;margin-bottom:8px;scroll-margin-block:110px 16px}
+.pc-row label,.pc-value{min-width:0;display:grid;gap:5px}
+.pc-row label>span,.pc-value span{font-size:.68rem}
+.pc-row input,.pc-row select{box-sizing:border-box;width:100%;min-width:0;font-weight:700;font-size:1rem;padding:7px;background:#11180f;color:var(--text);border:1px solid #415039;border-radius:7px;height:42px}
+.pc-row select:disabled{color:var(--muted)}
+.pc-row input[aria-invalid=true]{outline:2px solid #ff958d}
+.pc-value,.pc-row label{text-align:left}
+.pc-value{text-align:right}
+.pc-value strong{color:var(--accent);font:700 1.75rem/42px var(--display);white-space:nowrap}
+.pc-row [data-remove]{width:40px;height:44px;color:#c0bdb4;display:grid;place-items:center}
+.pc-row [data-remove]:hover:enabled{color:#ff9797}
+.pc-champ{padding:4px 0;gap:10px}
+.pc-champ svg{width:14px}
+.pc-champ [data-place]{font-weight:700;color:var(--muted);font-size:.8rem;min-width:30px}
+.pc-row>small{grid-column:1/-1;color:var(--muted)}
+.pc-out{background:#121711;border-style:dashed}
+.pc-out .pc-value strong,.pc-out [data-place]{color:var(--muted)}
+.pc-info{font-size:.87rem;line-height:1.65;margin-top:22px;border-top:var(--edge);padding-top:16px}
+.pc-info summary{font-weight:700;cursor:pointer}
+.pc-info p{max-width:83ch;margin-top:12px}
+.pc-info a{color:var(--accent);text-decoration:underline}
+.calculator [data-status]:not(:empty){margin:12px 0;color:#ffbe8e}
+.calculator [data-status]:empty{display:none}
+@media(max-width:1100px){
+  .pc-summary{gap:24px;padding:22px}.pc-result{min-width:202px}.pc-result strong{font-size:3.2rem}
+  .pc-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pc-row{gap:8px}.pc-row label>span,.pc-value span{font-size:.62rem;letter-spacing:.02em}
+}
+@media(max-width:900px){
+  .pc-summary{display:grid;grid-template-columns:1fr auto;gap:16px}
+  .pc-progress{grid-column:1/-1;grid-row:2}
+  .pc-list,.calculator dialog .pc-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-row{grid-template-columns:1fr 1fr 1.12fr 1.2fr 115px 44px;gap:12px}
+  .pc-champ{grid-column:1/5;grid-row:1}
+  .pc-row label{grid-row:2}
+  .pc-row label:nth-of-type(4){grid-column:4/-1}
+  .pc-row .pc-value{grid-row:1;grid-column:5;gap:0}
+  .pc-row .pc-value strong{line-height:1.2}
+  .pc-row [data-remove]{grid-row:1;grid-column:6}
+}
+@media(max-width:650px){
+  main:has(.calculator) .page-intro{padding:20px 0 10px}
+  main:has(.calculator) .page-intro h1{font-size:2.1rem}
+  main:has(.calculator) .page-intro p{font-size:.9rem}
+  main:has(.calculator) .breadcrumbs{display:none}
+  .pc-summary{padding:16px;gap:12px;grid-template-columns:1fr}
+  .pc-summary .btn{width:100%;padding:10px}
+  .pc-result{min-width:0;gap:12px}.pc-result svg{width:38px;height:38px}
+  .pc-result>div{display:flex;align-items:center;justify-content:space-between;flex:1;gap:8px}
+  .pc-result strong{font-size:2.35rem}
+  .pc-progress .pc-meter{gap:3px;margin:8px 0 4px}
+  .pc-progress small,.pc-progress span{font-size:.75rem}
+  .pc-tools{margin:19px 0 12px}.pc-tools h2{font-size:1.6rem}
+  .pc-tools button,.pc-classes button{font-size:.76rem;padding:9px 8px}
+  .pc-classes{gap:6px;margin:11px 0}
+  .calculator dialog{padding:14px}
+  .pc-list,.calculator dialog .pc-list{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pc-row{grid-template-columns:1fr 1fr 1.18fr 1.2fr;gap:10px 5px;padding:10px}
+  .pc-row .pc-champ{grid-column:1/3;gap:6px}
+  .pc-row .pc-value{grid-column:3/5;margin-right:36px}
+  .pc-row [data-remove]{grid-column:4;justify-self:end;width:34px;padding:4px}
+  .pc-row .pc-name{font-size:.8rem}
+  .pc-row .pc-face{width:34px}.pc-champ [data-place]{min-width:0;font-size:.69rem}
+  .pc-row .pc-champ svg{display:none}
+  .pc-row .pc-value strong{font-size:1.4rem}
+  .pc-row label>span,.pc-value span{font-size:clamp(.5rem,2.4vw,.63rem);letter-spacing:0}
+  .pc-row select,.pc-row input{padding:5px 2px}
+  .pc-row label:nth-of-type(4){grid-column:4}
+}
+
