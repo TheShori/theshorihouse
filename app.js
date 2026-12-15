@@ -1,5 +1,5 @@
 import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js';
-import {initCalculator} from './calculator.js';
+import {initCalculator} from './calculator.js?v=top30-1';
 import {icon} from './icons.js';
 import {renderBlock} from './blocks.js';
 import {nativeToolForPage,nativeToolUrl} from './tool-config.js';
