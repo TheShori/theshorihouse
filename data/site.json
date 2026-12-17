@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T13:00:00.000Z",
+  "updatedAt": "2026-12-17T10:37:59.347Z",
   "settings": {
     "name": "TheShori's House",
     "tagline": "TU UNIVERSO MCOC",
@@ -101,6 +101,16 @@
           "secondaryUrl": "https://www.youtube.com/@theshorimcoc",
           "image": "assets/shori.webp",
           "imageAlt": "Identidad original de TheShori MCOC, guerrero verde y dorado"
+        },
+        {
+          "id": "home-missions",
+          "type": "banner",
+          "eyebrow": "VAMOS A POR TU SIGUIENTE RETO",
+          "title": "¿Tienes una misión en mente?",
+          "text": "Consulta el catálogo y habla conmigo por WhatsApp.",
+          "button": "Ver catálogo de misiones",
+          "url": "#/catalogo-misiones",
+          "image": "assets/missions.webp"
         },
         {
           "id": "herramientas",
@@ -248,16 +258,6 @@
               "url": "https://www.facebook.com/groups/1371300914628119/"
             }
           ]
-        },
-        {
-          "id": "home-missions",
-          "type": "banner",
-          "eyebrow": "VAMOS A POR TU SIGUIENTE RETO",
-          "title": "¿Tienes una misión en mente?",
-          "text": "Consulta el catálogo y habla conmigo por WhatsApp.",
-          "button": "Ver catálogo de misiones",
-          "url": "#/catalogo-misiones",
-          "image": "assets/missions.webp"
         }
       ]
     },
