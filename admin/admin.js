@@ -1,5 +1,5 @@
 import {nativeTool} from '../tool-config.js';
-import {esc,safeUrl,clone,normalizeSite,validateSite,newBlock,moveItem,uid,DRAFT_KEY,BLOCK_TYPES,GitHubPublisher,REPO} from '../core.js';
+import {esc,safeUrl,clone,normalizeSite,validateSite,newBlock,moveItem,uid,DRAFT_KEY,BLOCK_TYPES,GitHubPublisher,REPO} from '../core.js?v=20261217-1';
 import {icon} from '../icons.js';
 import {sealToken,openToken} from './vault.js';
 const VAULT_KEY='shori-house-github-vault-v1';

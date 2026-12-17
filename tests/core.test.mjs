@@ -15,3 +15,19 @@ test('Publicación: se verifica permiso, se lee la revisión y se guarda con SHA
 test('Conflicto concurrente: nunca sobrescribe una revisión nueva',async()=>{let read=0,write=0;const p=new GitHubPublisher('test',async(url,opt)=>{if(url.endsWith('/theshorihouse'))return response({permissions:{push:true}});if(opt.method==='PUT')write++;return response({sha:++read===1?'old':'new',content:encodeUTF8(JSON.stringify(original))})});await p.connect();await assert.rejects(p.publish(original),/cambios nuevos/);assert.equal(write,0)});
 test('La cuenta sin permiso y las credenciales rechazadas no pueden publicar',async()=>{let p=new GitHubPublisher('test',async()=>response({permissions:{push:false}}));await assert.rejects(p.connect(),/permiso/);p=new GitHubPublisher('test',async()=>response({},401));await assert.rejects(p.connect(),/no es válida/);await assert.rejects(p.publish(original),/Conecta/)});
 test('La conexión opcional se cifra y una contraseña distinta no la desbloquea',async()=>{const token='only-a-fixture-not-a-real-token';const vault=await sealToken(token,'password-only-for-test-2026');assert.equal(JSON.stringify(vault).includes(token),false);assert.equal(await openToken(vault,'password-only-for-test-2026'),token);await assert.rejects(openToken(vault,'wrong-password'),/desbloquear/);await assert.rejects(sealToken(token,'short'),/12 caracteres/)});
+test('El editor invoca fetch en el contexto del navegador al conectar y publicar', async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async function (url, options) {
+    if (this !== globalThis) throw new TypeError("Failed to execute 'fetch' on 'Window': Illegal invocation");
+    calls.push(options.method || 'GET');
+    assert.equal(options.headers.Authorization, 'Bearer simulated');
+    if (url.endsWith('/theshorihouse')) return response({permissions: {push: true}});
+    if (options.method === 'PUT') return response({content: {sha: 'v2'}, commit: {sha: 'saved'}});
+    return response({sha: 'v1', content: encodeUTF8(JSON.stringify(original))});
+  });
+  const publisher = new GitHubPublisher('simulated');
+  const site = await publisher.connect();
+  const saved = await publisher.publish(site);
+  assert.equal(saved.sha, 'saved');
+  assert.deepEqual(calls, ['GET', 'GET', 'GET', 'PUT']);
+});
