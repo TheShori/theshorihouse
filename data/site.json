@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T10:37:59.347Z",
+  "updatedAt": "2026-12-17T10:42:41.929Z",
   "settings": {
     "name": "TheShori's House",
     "tagline": "TU UNIVERSO MCOC",
@@ -400,7 +400,7 @@
           "id": "runes-sheet",
           "type": "embed",
           "title": "Guía de runas",
-          "url": "https://docs.google.com/spreadsheets/d/1YuKXtlsSuN3EsoeU03fbueXV9fjVBe8ED-JYviYhqRM/htmlembed",
+          "url": "https://docs.google.com/spreadsheets/d/1bUjnNFxTDOv0DUdaMBJzrZQ00croiuZnsAhjKPRUQQQ/edit?usp=sharing",
           "height": 900
         }
       ]
