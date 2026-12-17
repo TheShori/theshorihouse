@@ -76,6 +76,11 @@ test('Una sola carga, sin duplicados al renderizar y sin hueco si Google no sirv
   const unit=current[0].children[1];
   assert.equal(unit.dataset.adSlot,enabled.adSlot);
   assert.equal(unit.dataset.adClient,PUBLISHER);
+  assert.equal(unit.dataset.adFormat,'auto');
+  assert.equal(unit.dataset.fullWidthResponsive,'true');
+  assert.equal(unit.style.display,'block');
+  assert.equal(scripts[0].async,true);
+  assert.equal(scripts[0].crossOrigin,'anonymous');
   unit.dataset.adStatus='unfilled';unit.changed();
   assert.equal(current.length,0);
 });

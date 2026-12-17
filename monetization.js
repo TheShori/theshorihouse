@@ -81,7 +81,7 @@ export async function insertAd(settings, pageId, preview, anchor) {
     unit.style.display = 'block';
     unit.dataset.adClient = PUBLISHER;
     unit.dataset.adSlot = slot;
-    unit.dataset.adFormat = 'horizontal';
+    unit.dataset.adFormat = 'auto';
     unit.dataset.fullWidthResponsive = 'true';
     box.append(unit);
     anchor.before(box);

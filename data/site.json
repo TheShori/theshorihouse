@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T10:45:18.575Z",
+  "updatedAt": "2026-12-17T11:08:15.769Z",
   "settings": {
     "name": "TheShori's House",
     "tagline": "TU UNIVERSO MCOC",
@@ -10,7 +10,9 @@
     "contact": "https://wa.me/34682689711",
     "donate": "https://www.paypal.me/theshori",
     "notice": "Guías, herramientas y comunidad. Todo tu MCOC, en una sola casa.",
-    "footer": "Hecho para invocadores. Por un invocador."
+    "footer": "Hecho para invocadores. Por un invocador.",
+    "adSlot": "3092783645",
+    "adEnabled": false
   },
   "navigation": [
     {
