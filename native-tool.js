@@ -34,6 +34,9 @@ try{
   // Source-relative scripts, images, CSV/JSON and updates keep using the live application.
   // This is a complete top-level document: no iframe, copied database or second viewport.
   const sheet=doc.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('tool-shell.css',house).href;doc.head.append(sheet);
+  const verification=document.querySelector('meta[name="google-adsense-account"]');
+  if(verification)doc.head.append(verification.cloneNode(true));
+  const adStyle=doc.createElement('link');adStyle.rel='stylesheet';adStyle.href=new URL('placements.css',house).href;doc.head.append(adStyle);
   const favicon=doc.createElement('link');favicon.rel='icon';favicon.href=new URL('assets/favicon.svg',house).href;doc.head.append(favicon);
   doc.querySelectorAll('link[rel=manifest]').forEach(el=>el.remove());
   const header=doc.createElement('div');header.id='sh-house-header';
@@ -41,14 +44,14 @@ try{
   const search=doc.createElement('dialog');search.id='sh-search';search.setAttribute('aria-labelledby','sh-search-title');search.innerHTML='<div class="sh-search-head"><h2 id="sh-search-title">¿Qué estás buscando?</h2><button id="sh-search-close" aria-label="Cerrar buscador">×</button></div><input id="sh-search-input" type="search" aria-label="Buscar página" placeholder="Tier list, runas, prestigio…"><div id="sh-search-results"></div>';doc.body.append(search);
   const split=page.blocks.indexOf(tool.block);doc.body.prepend(shadowBlocks(doc,page.blocks.slice(0,split)));doc.body.prepend(header);
   doc.body.append(shadowBlocks(doc,page.blocks.slice(split+1)));
-  const footer=doc.createElement('div');footer.id='sh-house-footer';footer.innerHTML=`<strong>${esc(site.settings.name)}</strong><p>${esc(site.settings.footer)}</p><div class="sh-footer-links"><a href="${esc(site.settings.youtube)}" target="_blank" rel="noopener">YouTube</a><a href="${esc(site.settings.contact)}" target="_blank" rel="noopener">Contacto</a><a href="${esc(site.settings.donate)}" target="_blank" rel="noopener">Apoya el proyecto</a><a href="${esc(new URL('admin/',house).href)}">Administración</a></div><p>Comunidad independiente de fans. Marvel Contest of Champions, sus personajes e imágenes pertenecen a sus respectivos titulares. Sin afiliación con Marvel o Kabam.</p>`;doc.body.append(footer);
+  const footer=doc.createElement('div');footer.id='sh-house-footer';footer.innerHTML=`<strong>${esc(site.settings.name)}</strong><p>${esc(site.settings.footer)}</p><div class="sh-footer-links"><a href="${esc(site.settings.youtube)}" target="_blank" rel="noopener">YouTube</a><a href="${esc(site.settings.contact)}" target="_blank" rel="noopener">Contacto</a><a href="${esc(site.settings.donate)}" target="_blank" rel="noopener">Apoya el proyecto</a><a href="${esc(new URL('privacidad/',house).href)}">Privacidad y cookies</a><a href="${esc(new URL('admin/',house).href)}">Administración</a></div><p>Comunidad independiente de fans. Marvel Contest of Champions, sus personajes e imágenes pertenecen a sus respectivos titulares. Sin afiliación con Marvel o Kabam.</p>`;doc.body.append(footer);
   if(tool.kind==='calendar'){
    // Keep the monthly-calendar control; remove the duplicate site branding and footer.
    doc.querySelector('body > header .brand')?.remove();const sourceFooter=doc.querySelector('body > footer');if(sourceFooter)sourceFooter.hidden=true;
    for(const a of doc.querySelectorAll('a[href^="#"]'))a.href=location.href.split('#')[0]+a.getAttribute('href');
   }
   const state=doc.createElement('script');state.id='sh-house-state';state.type='application/json';state.textContent=JSON.stringify({site,pageId,preview,house:house.href}).replace(/</g,'\\u003c');doc.body.append(state);
-  const shell=doc.createElement('script');shell.type='module';shell.src=new URL('tool-shell.js',house).href;doc.body.append(shell);
+  const shell=doc.createElement('script');shell.type='module';shell.src=new URL('tool-shell.js?v=house-ads-1',house).href;doc.body.append(shell);
   document.open();document.write('<!doctype html>'+doc.documentElement.outerHTML);document.close();
  }
 }catch(error){document.getElementById('tool-status').textContent=error.name==='TimeoutError'?'La herramienta está tardando en responder. Recarga la página para volver a intentarlo.':error.message;const retry=document.createElement('button');retry.className='btn';retry.textContent='Volver a intentar';retry.onclick=()=>location.reload();document.querySelector('main').append(retry)}

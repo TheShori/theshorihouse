@@ -14,6 +14,9 @@ for(const host of document.querySelectorAll('.sh-house-content')){
   if(state.preview){const block=e.target.closest('[data-block]');if(block&&!e.target.closest('a,button,input,select'))parent.postMessage({type:'shori-select-block',id:block.dataset.block},location.origin)}
  });
 }
+if (state.preview || state.site.settings.adEnabled === true) {
+  import('./monetization.js').then(m=>m.insertAd(state.site.settings, state.pageId, state.preview, document.getElementById('sh-house-footer'))).catch(()=>{});
+}
 if(state.preview){
  const pill=document.createElement('div');pill.id='sh-preview';pill.textContent='VISTA PREVIA · Los cambios todavía no son públicos';document.body.append(pill);
  let timer;window.addEventListener('message',e=>{

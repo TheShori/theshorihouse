@@ -1,0 +1,20 @@
+#house-placement {
+  box-sizing: border-box;
+  width: min(100% - 32px, 1100px);
+  margin: 32px auto;
+  padding: 18px 0 24px;
+  border-block: 1px solid #87988035;
+  text-align: center;
+  font: 500 12px/1.5 system-ui,sans-serif;
+  color: #b6c4ac;
+  clear: both;
+  grid-column: 1 / -1;
+}
+#house-placement > span {display:block;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+#house-placement .house-placement-sample {
+  display:grid;place-items:center;min-height:100px;border:1px dashed #7b9658;
+  border-radius:8px;padding:14px;background:#1a2415;color:#d9ecbf;
+}
+#house-placement:has(ins[data-ad-status="unfilled"]) {display:none}
+.site-footer .footer-links {flex-wrap:wrap}
+.site-footer .footer-main {flex-wrap:wrap}
