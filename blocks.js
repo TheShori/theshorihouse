@@ -1,5 +1,5 @@
 import {esc,safeUrl,youtubeEmbed} from './core.js';
-import {icon} from './icons.js';
+import {icon} from './icons.js?v=imm1';
 const anchor=(url,label,cls='')=>{const safe=safeUrl(url);return safe?`<a class="${cls}" href="${esc(safe)}" ${safe.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${label}</a>`:''};
 const heading=b=>`<div class="section-heading"><div>${b.eyebrow?`<div class="eyebrow">${esc(b.eyebrow)}</div>`:''}<h2>${esc(b.title)}</h2></div>${b.text?`<p>${esc(b.text)}</p>`:''}</div>`;
 const img=(url,alt,cls='',eager=false)=>{const src=safeUrl(url,{image:true});return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt||'')}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`:''};
@@ -16,6 +16,7 @@ export function renderBlock(b){
  if(b.type==='text')return section(b,`<div class="text-block"><div class="eyebrow">${esc(b.eyebrow)}</div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p>${b.button?anchor(b.url,esc(b.button),'btn'):''}</div>`);
  if(b.type==='embed'){const url=safeUrl(b.url,{embed:true});return section(b,`<div class="embed-head"><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p></div>${anchor(b.url,'Abrir a pantalla completa','btn secondary')}</div>${url?`<div class="embed-shell"><div class="embed-note">Si la herramienta no se muestra o necesitas más espacio, utiliza «Abrir a pantalla completa».</div><iframe title="${esc(b.title)}" src="${esc(url)}" style="height:${Math.max(500,Math.min(1800,Number(b.height)||900))}px" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>`:'<p class="muted">Esta web se abre en una pestaña independiente.</p>'}`)}
  if(b.type==='video'){const url=youtubeEmbed(b.url);return section(b,heading(b)+`<div class="video-shell">${url?`<button class="btn load-video" data-video="${esc(url)}" data-title="${esc(b.title)}">${icon('play')}Reproducir vídeo</button>`:'<p class="muted">Añade una dirección de YouTube desde el editor.</p>'}</div>`)}
+ if(b.type==='immunities')return section(b,(b.title||b.text?heading(b):'')+`<div class="im-root"><p class="loading">Cargando inmunidades…</p></div>`,'im-section');
  if(b.type==='calculator')return section(b,(b.title||b.text?heading(b):'')+`<div class="calculator"><p class="loading">Cargando los datos de prestigio…</p></div>`);
  return '';
 }

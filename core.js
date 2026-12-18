@@ -1,6 +1,6 @@
 export const DRAFT_KEY='theshori-house-draft-v1';
 export const REPO={owner:'TheShori',name:'theshorihouse',branch:'main',path:'data/site.json'};
-export const BLOCK_TYPES={hero:'Portada',cards:'Tarjetas',feature:'Imagen y texto',socials:'Redes sociales',banner:'Destacado',text:'Texto',embed:'Web u hoja integrada',video:'Vídeo de YouTube',calculator:'Calculadora de prestigio'};
+export const BLOCK_TYPES={hero:'Portada',cards:'Tarjetas',feature:'Imagen y texto',socials:'Redes sociales',banner:'Destacado',text:'Texto',embed:'Web u hoja integrada',video:'Vídeo de YouTube',calculator:'Calculadora de prestigio',immunities:'Inmunidades'};
 export const clone=value=>JSON.parse(JSON.stringify(value));
 export const uid=(prefix='b')=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)).slice(0,12);
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

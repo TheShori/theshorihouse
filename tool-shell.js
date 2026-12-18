@@ -1,4 +1,4 @@
-import {normalizeSite,esc} from './core.js';
+import {normalizeSite,esc} from './core.js?v=imm1';
 import {initCalculator} from './calculator.js';
 const state=JSON.parse(document.getElementById('sh-house-state').textContent);
 const menu=document.getElementById('sh-menu'),nav=document.getElementById('sh-house-nav');

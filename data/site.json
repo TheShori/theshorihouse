@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T11:20:02.900Z",
+  "updatedAt": "2026-12-18T12:39:29.582Z",
   "settings": {
     "name": "TheShori's House",
     "tagline": "TU UNIVERSO MCOC",
@@ -39,6 +39,11 @@
           "id": "nav-calc",
           "label": "Calculadora TOP 30",
           "url": "#/prestigio-calculadora"
+        },
+        {
+          "id": "nav-immunity",
+          "label": "Inmunidades",
+          "url": "#/inmunidades"
         },
         {
           "id": "nav-collect",
@@ -149,6 +154,15 @@
               "icon": "diamond",
               "url": "#/prestigio",
               "button": "Consultar prestigio"
+            },
+            {
+              "id": "tool-immunity",
+              "title": "Inmunidades",
+              "text": "Combina efectos y descubre qué campeones los evitan por sí mismos o con aliados.",
+              "tag": "PREPARA EL COMBATE",
+              "icon": "shield",
+              "url": "#/inmunidades",
+              "button": "Ver inmunidades"
             },
             {
               "id": "tool-collect",
@@ -325,6 +339,19 @@
         {
           "id": "calc-main",
           "type": "calculator",
+          "title": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "inmunidades",
+      "title": "Inmunidades",
+      "description": "Selecciona uno o varios efectos y toca un campeón para ver sus inmunidades y sinergias.",
+      "blocks": [
+        {
+          "id": "immunity-main",
+          "type": "immunities",
           "title": "",
           "text": ""
         }

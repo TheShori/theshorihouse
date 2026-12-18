@@ -1,15 +1,16 @@
-import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js';
+import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js?v=imm1';
+import {initImmunities} from './immunities.js?v=imm1';
 import {initCalculator} from './calculator.js?v=top30-1';
-import {icon} from './icons.js';
-import {renderBlock} from './blocks.js';
+import {icon} from './icons.js?v=imm1';
+import {renderBlock} from './blocks.js?v=imm1';
 import {nativeToolForPage,nativeToolUrl} from './tool-config.js';
 const anchor=(url,label,cls='')=>{const safe=safeUrl(url);return safe?`<a class="${cls}" href="${esc(safe)}" ${safe.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${label}</a>`:''};
 const img=(url,alt,cls='',eager=false)=>{const src=safeUrl(url,{image:true});return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt||'')}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`:''};
-let data,activePage,calculatorCleanup=[];
+let data,activePage,toolCleanup=[];
 const isPreview=new URLSearchParams(location.search).get('preview')==='1';
 function navItem(n,page){if(n.children)return `<details><summary>${esc(n.label)}${icon('chevron')}</summary><div>${n.children.map(x=>navItem(x,page)).join('')}</div></details>`;return anchor(n.url,esc(n.label),n.url==='#/'+page?'active':'')}
 function render(){
- calculatorCleanup.forEach(fn=>fn());calculatorCleanup=[];
+ toolCleanup.forEach(fn=>fn());toolCleanup=[];
  const hash=decodeURIComponent(location.hash.slice(1));const requested=hash.startsWith('/')?hash.slice(1):'inicio';
  activePage=data.pages.find(p=>p.id===requested);document.documentElement.style.setProperty('--accent',data.settings.accent);
  if(nativeToolForPage(activePage)){location.replace(nativeToolUrl(activePage.id,location.href,isPreview));return;}
@@ -24,7 +25,8 @@ function render(){
   const pageId = activePage.id;
   import('./monetization.js').then(m=>m.insertAd(s,pageId,isPreview,adAnchor)).catch(()=>{});
  }
- document.querySelectorAll('.calculator').forEach(el=>{calculatorCleanup.push(initCalculator(el))});
+ document.querySelectorAll('.im-root').forEach(el=>{toolCleanup.push(initImmunities(el))});
+ document.querySelectorAll('.calculator').forEach(el=>{toolCleanup.push(initCalculator(el))});
  document.querySelectorAll('img').forEach(el=>el.addEventListener('error',()=>{el.style.opacity='.15';el.alt=el.alt||'Imagen no disponible'},{once:true}));
  if(hash&&!hash.startsWith('/'))requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView());
 }
