@@ -9,29 +9,31 @@ const classes={
   other:['Otra','#bec9bc']
 };
 export const labels={
-  bleed:'Hemorragia',poison:'Veneno',incinerate:'Incineración',shock:'Descarga',
+  bleed:'Hemorragia',poison:'Veneno',incinerate:'Incineración',shock:'Alto Voltaje',rupture:'Rotura',
   coldsnap:'Ola de frío',frostbite:'Congelación','reverse-control':'Controles invertidos',
-  'armor-break':'Rotura de armadura','armor-shattered':'Armadura destrozada',
+  'armor-break':'Demolición','armor-shattered':'Armadura Astillada',
   'ability-accuracy-reduction':'Reducción de precisión de habilidades','bad-vibes':'Malas vibraciones',
-  buff:'Mejoras',concussion:'Conmoción',crush:'Aplastamiento',death:'Muerte',delirium:'Delirio',
-  disintegrate:'Desintegración',disorient:'Desorientación',falter:'Vacilación','fate-seal':'Sello del destino',
-  fatigue:'Fatiga','heal-block':'Bloqueo de curación',infuriate:'Enfurecimiento',intimidate:'Intimidación',
-  neuroshock:'Neurodescarga',neutralize:'Neutralización','nova-flame':'Llama nova',nullify:'Anulación',
-  petrify:'Petrificación','power-burn':'Quemadura de poder','power-drain':'Drenaje de poder',
-  'power-lock':'Bloqueo de poder','power-steal':'Robo de poder','power-sting':'Aguijón de poder',
-  precision:'Precisión',rupture:'Ruptura',slow:'Ralentización','special-lock':'Bloqueo de superataques',
-  spectre:'Espectro',stagger:'Tambaleo',stun:'Aturdimiento',taunt:'Provocación',wither:'Marchitamiento'
+  buff:'Mejoras',concussion:'Conmoción',crush:'Machaque',death:'Muerte',delirium:'Delirio',
+  disintegrate:'Desintegración',disorient:'Desorientar',falter:'Flaquear','fate-seal':'Destino Sellado',
+  fatigue:'Fatiga','heal-block':'Anticuraciones',infuriate:'Encolerizar',intimidate:'Intimidación',
+  neuroshock:'Neuroshock',neutralize:'Neutralizar','nova-flame':'Llama Nova',nullify:'Anulación',
+  petrify:'Petrificar','power-burn':'Quemapoderes','power-drain':'Drenapoderes',
+  'power-lock':'Bloqueo de poder','power-steal':'Robapoderes','power-sting':'Aguijón de poder',
+  precision:'Precisión',slow:'Lentitud','special-lock':'Bloqueo de superataques',
+  spectre:'Espectro',stagger:'Entorpecimiento',stun:'Aturdimiento',taunt:'Provocación',wither:'Marchitar'
 };
-const popular=Object.keys(labels).slice(0,8);
+const popular=['bleed','poison','incinerate','shock','rupture','coldsnap','frostbite','reverse-control','armor-break'];
 const aliases={bleed:'sangrado sangrar',poison:'envenenamiento',shock:'choque eléctrico electrocución',
   coldsnap:'helada frío',incinerate:'quemadura fuego',frostbite:'congelamiento',buff:'beneficios bonificaciones',
   'armor-break':'rompearmadura quiebre de armadura', 'reverse-control':'inversión de controles'};
 const norm=s=>String(s||'').toLowerCase().replaceAll('æ','ae').normalize('NFD').replace(/[^a-z0-9]/g,'');
 const nameOrder=(a,b)=>a.name.localeCompare(b.name,'es');
-const colors=['#ff8585','#aadd62','#ffac62','#ffe36e','#8adfff','#8cacff','#c6a2ff','#ffbf9b'];
+const colors=['#ff8585','#aadd62','#ffac62','#ffe36e','#ff9181','#8adfff','#8cacff','#c6a2ff','#ffbf9b'];
 const symbols=['M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z M9 15l1 2',
  'M8 3h8m-6 0v7l-6 10h16l-6-10V3M8 14h8',null,
- 'M14 2 4 14h7l-1 8 10-13h-7Z','M2 7h15a3 3 0 1 0-3-3M2 12h18M3 17h12a3 3 0 1 1-3 3',
+ 'M14 2 4 14h7l-1 8 10-13h-7Z',
+ 'M4 19 10 12 7 11 15 3M9 21l8-9-3-1 6-7',
+ 'M2 7h15a3 3 0 1 0-3-3M2 12h18M3 17h12a3 3 0 1 1-3 3',
  'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3',
  'M2 8h19l-4-4M22 16H3l4 4','M9 3 3 6v6l4 6 4-5-3-2 5-9M16 4l5 2v6l-4 6-5 4 4-9-3-2Z'];
 function mark(id){

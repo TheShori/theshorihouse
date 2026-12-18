@@ -1,5 +1,5 @@
 import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js?v=imm1';
-import {initImmunities} from './immunities.js?v=imm1';
+import {initImmunities} from './immunities.js?v=imm2';
 import {initCalculator} from './calculator.js?v=top30-1';
 import {icon} from './icons.js?v=imm1';
 import {renderBlock} from './blocks.js?v=imm1';

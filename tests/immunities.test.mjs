@@ -53,3 +53,26 @@ test('Una descarga incompleta no sustituye los datos publicados',()=>{
   assert.throws(()=>catalog(invalid),/inválida/);
   compare(backup,backup);
 });
+
+test('Los nombres de TheShori conservan sus efectos y Rotura va tras Alto Voltaje',()=>{
+  const names={
+    shock:'Alto Voltaje','armor-break':'Demolición','armor-shattered':'Armadura Astillada',
+    crush:'Machaque','heal-block':'Anticuraciones',disorient:'Desorientar',
+    'power-drain':'Drenapoderes',slow:'Lentitud',infuriate:'Encolerizar','nova-flame':'Llama Nova',
+    wither:'Marchitar',neuroshock:'Neuroshock',neutralize:'Neutralizar',petrify:'Petrificar',
+    'power-burn':'Quemapoderes','power-steal':'Robapoderes',rupture:'Rotura',
+    'fate-seal':'Destino Sellado',stagger:'Entorpecimiento',falter:'Flaquear'
+  };
+  assert.deepEqual(effects.slice(0,5).map(e=>e.id),['bleed','poison','incinerate','shock','rupture']);
+  for(const [id,name] of Object.entries(names)){
+    assert.equal(effects.find(e=>e.id===id).name,name);
+    const {base,synergy}=backup.effects[id];
+    const rows=filter(champions,{selected:[id]});
+    assert.deepEqual(rows.map(c=>c.id).sort(),[...base,...synergy.map(([slug])=>slug)].sort());
+    for(const c of rows){
+      const effect=c.matches[0];
+      assert.equal(effect.name,name);
+      assert.deepEqual(effect.partners?.map(p=>p.id),synergy.find(([slug])=>slug===c.id)?.[1]);
+    }
+  }
+});
