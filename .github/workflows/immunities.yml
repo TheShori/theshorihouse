@@ -1,0 +1,45 @@
+name: Actualizar inmunidades
+on:
+  schedule:
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/immunities.yml'
+      - 'scripts/sync-immunities.mjs'
+      - 'data/prestige/*.json'
+permissions:
+  contents: write
+concurrency: sync-immunities
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar las inmunidades, los equipos y el catálogo de TheShori
+        run: |
+          if git ls-remote --exit-code origin refs/heads/immunity-data; then
+            git fetch --depth=1 origin immunity-data
+            git show FETCH_HEAD:immunities.json > "$RUNNER_TEMP/immunities.json"
+          else
+            cp data/immunities.json "$RUNNER_TEMP/immunities.json"
+          fi
+          node scripts/sync-immunities.mjs "$RUNNER_TEMP/immunities.json"
+      - name: Publicar solo los datos en una rama independiente
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/immunity-data; then
+            git switch -c immunity-data origin/immunity-data
+          elif git ls-remote --exit-code origin refs/heads/immunity-data; then
+            git switch -c immunity-data FETCH_HEAD
+          else
+            git switch --orphan immunity-data
+          fi
+          cp "$RUNNER_TEMP/immunities.json" immunities.json
+          git add immunities.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Comprobar inmunidades y actualizar el catálogo compartido'
+          git push origin HEAD:refs/heads/immunity-data
