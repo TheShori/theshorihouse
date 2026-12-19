@@ -1,3 +1,4 @@
+import {tr} from './language.js?v=1';
 import {esc} from './core.js';
 import {icon} from './icons.js';
 
@@ -140,7 +141,7 @@ export function initCalculator(root){
     };
     $('[data-sort]').onclick=()=>{roster.sort((a,b)=>score(b).value-score(a).value);commit()};
     $('[data-clear]').onclick=()=>{
-      if(confirm('¿Borrar todos los campeones del equipo?')){roster=[];commit()}
+      if(confirm(tr('¿Borrar todos los campeones del equipo?'))){roster=[];commit()}
     };
     $('[data-export]').onclick=()=>{
       const url=URL.createObjectURL(new Blob([JSON.stringify(roster,null,2)],{type:'application/json'}));
@@ -155,7 +156,7 @@ export function initCalculator(root){
         if(!file)return;
         if(file.size>500000)throw Error('El archivo es demasiado grande.');
         const incoming=validateRoster(JSON.parse(await file.text()),champions);
-        if(signal.aborted||((roster.length||protectOld)&&!confirm('¿Sustituir tu equipo guardado por el archivo?')))return;
+        if(signal.aborted||((roster.length||protectOld)&&!confirm(tr('¿Sustituir tu equipo guardado por el archivo?'))))return;
         roster=incoming;protectOld=false;commit();
       }catch(err){status(err.message)}finally{e.target.value=''}
     };

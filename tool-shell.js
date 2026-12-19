@@ -1,10 +1,12 @@
+import {tr,localize} from './language.js?v=1';
 import {normalizeSite,esc} from './core.js?v=imm1';
-import {initCalculator} from './calculator.js';
+import {initCalculator} from './calculator.js?v=lang1';
 const state=JSON.parse(document.getElementById('sh-house-state').textContent);
+localize();
 const menu=document.getElementById('sh-menu'),nav=document.getElementById('sh-house-nav');
 menu.onclick=()=>{const open=nav.classList.toggle('sh-open');menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')};
 const search=document.getElementById('sh-search'),input=document.getElementById('sh-search-input');
-function searchPages(){const q=input.value.toLocaleLowerCase('es');document.getElementById('sh-search-results').innerHTML=state.site.pages.filter(p=>(p.title+' '+p.description).toLocaleLowerCase('es').includes(q)).map(p=>`<a href="${esc(new URL((state.preview?'?preview=1':'')+'#/'+p.id,state.house).href)}"><strong>${esc(p.title)}</strong><small>${esc(p.description)}</small></a>`).join('')||'<p>No hay resultados.</p>'}
+function searchPages(){const q=input.value.toLocaleLowerCase('es');document.getElementById('sh-search-results').innerHTML=state.site.pages.filter(p=>([p.title,p.description,tr(p.title),tr(p.description)].join(' ')).toLocaleLowerCase('es').includes(q)).map(p=>`<a href="${esc(new URL((state.preview?'?preview=1':'')+'#/'+p.id,state.house).href)}"><strong>${esc(p.title)}</strong><small>${esc(p.description)}</small></a>`).join('')||'<p>No hay resultados.</p>'}
 document.getElementById('sh-search-open').onclick=()=>{searchPages();search.showModal();input.focus()};document.getElementById('sh-search-close').onclick=()=>search.close();input.oninput=searchPages;search.addEventListener('click',e=>{if(e.target===search)search.close()});
 for(const host of document.querySelectorAll('.sh-house-content')){
  const root=host.shadowRoot;if(!root)continue;

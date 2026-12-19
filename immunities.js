@@ -1,3 +1,4 @@
+import {tr} from './language.js?v=1';
 import {esc} from './core.js?v=imm1';
 import {icon} from './icons.js?v=imm1';
 
@@ -52,7 +53,7 @@ export function catalog(data){
   for(const [id,e] of Object.entries(data.effects)){
     if(!/^[a-z0-9_-]+$/.test(id))throw Error('Efecto inválido');
     const name=labels[id]||e.en;
-    const effect={id,name,en:e.en,terms:[name,e.en,aliases[id]].map(norm),count:e.base.length+e.synergy.length};
+    const effect={id,name,en:e.en,terms:[name,tr(name),e.en,aliases[id]].map(norm),count:e.base.length+e.synergy.length};
     effects.push(effect);
     function add(slug,partners){
       if(!champions.has(slug)){
@@ -66,7 +67,7 @@ export function catalog(data){
   }
   if(champions.size<170)throw Error('Faltan campeones');
   const order=id=>popular.includes(id)?popular.indexOf(id):99;
-  effects.sort((a,b)=>order(a.id)-order(b.id)||nameOrder(a,b));
+  effects.sort((a,b)=>order(a.id)-order(b.id)||tr(a.name).localeCompare(tr(b.name),globalThis.document?.documentElement?.lang||'es'));
   return {effects,champions:[...champions.values()].sort(nameOrder),checked:data.checked};
 }
 export function filter(rows,{selected=[],origin='',group='',query='',tier='',any=false,sort='name'}={}){

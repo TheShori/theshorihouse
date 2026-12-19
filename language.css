@@ -1,0 +1,20 @@
+.sh-language-bar,#sh-house-header .sh-language-bar{display:flex;gap:12px;align-items:center;justify-content:flex-end;box-sizing:border-box;padding:5px max(14px,calc((100% - 1240px)/2));background:#192217;border-bottom:1px solid #35442c;color:#c7d2bd}
+.sh-language-bar .announcement,#sh-house-header .sh-language-bar .sh-notice{color:inherit;background:none;border:0;padding:0;text-align:left;flex:1;font:600 12px/1.35 Manrope,Arial,sans-serif}
+.sh-language-bar .sh-language{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;margin:0;padding:0 6px 0 9px;color:#b5f348;background:#101510;border:1px solid #425238;border-radius:20px}
+.sh-language-bar .sh-language select,#sh-house-header .sh-language select{appearance:auto;min-height:32px;width:auto;max-width:185px;border:none;padding:0 3px;background:#101510;color:#eef6e6;font:700 12px Manrope,Arial,sans-serif;cursor:pointer;border-radius:14px}
+.sh-language select:focus-visible{outline:2px solid #b5f348}
+html:not([lang=es]) .hero h1{font-size:clamp(2rem,5.4vw,85px);overflow-wrap:anywhere}
+html:not([lang=es]) .hero .hero-subtitle{font-size:.52em}
+html:not([lang=es]) :is(.im-option,.pc-row,.tool-card h3,.hero-copy,.pc-info,.im-detail,.im-classes button,.pc-tools h2){overflow-wrap:anywhere}
+html:not([lang=es]) .im-root select{min-width:0}
+html:not([lang=es]) .header-inner{gap:16px}
+html:not([lang=es]) .nav{gap:16px}
+html:not([lang=es]) #sh-house-header .sh-header-inner{gap:16px}
+@media(max-width:700px){
+ .sh-language-bar,#sh-house-header .sh-language-bar{padding:5px 10px;gap:8px}
+ .sh-language-bar .sh-language select,#sh-house-header .sh-language select{max-width:126px}
+ .sh-language-bar .announcement,#sh-house-header .sh-language-bar .sh-notice{font-size:10px}
+ html:not([lang=es]) .hero h1{font-size:clamp(2rem,11vw,66px)}
+ html:not([lang=es]) .im-classes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:not([lang=es]) .pi-line{flex-wrap:wrap}
+}
