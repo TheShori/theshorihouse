@@ -46,7 +46,19 @@ try{
   doc.body.append(shadowBlocks(doc,page.blocks.slice(split+1)));
   const footer=doc.createElement('div');footer.id='sh-house-footer';footer.innerHTML=`<strong>${esc(site.settings.name)}</strong><p>${esc(site.settings.footer)}</p><div class="sh-footer-links"><a href="${esc(site.settings.youtube)}" target="_blank" rel="noopener">YouTube</a><a href="${esc(site.settings.contact)}" target="_blank" rel="noopener">Contacto</a><a href="${esc(site.settings.donate)}" target="_blank" rel="noopener">Apoya el proyecto</a><a href="${esc(new URL('privacidad/',house).href)}">Privacidad y cookies</a><a href="${esc(new URL('admin/',house).href)}">Administración</a></div><p>Comunidad independiente de fans. Marvel Contest of Champions, sus personajes e imágenes pertenecen a sus respectivos titulares. Sin afiliación con Marvel o Kabam.</p>`;doc.body.append(footer);
   if(tool.kind==='calendar'){
-   // Keep the monthly-calendar control; remove the duplicate site branding and footer.
+   const theme=doc.createElement('link');
+   theme.rel='stylesheet';
+   theme.href=new URL('calendar-house.css',house).href;
+   doc.head.append(theme);
+   const intro=doc.querySelector('main .intro');
+   const title=intro?.querySelector('h1');
+   const controls=doc.querySelector('body > header nav');
+   if(title)title.textContent=page.title;
+   if(intro && controls){
+    const original=controls.parentElement;
+    intro.append(controls);
+    original.remove();
+   }
    doc.querySelector('body > header .brand')?.remove();const sourceFooter=doc.querySelector('body > footer');if(sourceFooter)sourceFooter.hidden=true;
    for(const a of doc.querySelectorAll('a[href^="#"]'))a.href=location.href.split('#')[0]+a.getAttribute('href');
   }

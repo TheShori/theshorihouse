@@ -1,0 +1,76 @@
+/* Only loaded by the embedded calendar. */
+html[data-house-tool="calendar"]{
+ --bg:#101510;--panel:#192019;--line:#364433;--accent:var(--house-accent,#b5f348);
+ --blue:var(--accent);--muted:#b1bfad;--ink:#f4f6ed;
+ --heading:'Barlow Condensed',Impact,sans-serif;
+}
+html[data-house-tool="calendar"] body{background:var(--bg);color:var(--ink);font:500 15px/1.55 Manrope,system-ui,sans-serif}
+body>main{width:min(1160px,92%);margin:auto;padding:0 0 52px;max-width:none}
+main .intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding:38px 0 30px}
+main .intro :is(.hero-badges,.hero-emblem),main .eyebrow,main .agenda-badge{display:none}
+main .hero-copy{flex:1 1 420px}
+main .intro h1,main .agenda-heading h2,main .month-nav h2,main .section-label,#detail h2{
+ font:800 clamp(2.6rem,5vw,4.6rem)/1 var(--heading);text-transform:uppercase;letter-spacing:0;color:var(--ink);margin:0
+}
+main .intro-note{font:inherit;color:var(--muted);max-width:620px;margin:12px 0 0}
+main .intro-note strong,main .feature strong,main .day-group h2{color:var(--ink)}
+main .intro nav{display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+main .intro nav>a,main .intro #calendar-toggle,main #refresh,main .filters button,main .month-nav button,main .subtle,#detail .detail-links a{
+ display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;
+ font:700 13px/1.35 Manrope,system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none
+}
+main .intro #calendar-toggle,main .filters button.active,main .calendar-grid button.selected,#detail .detail-links .primary{
+ background:var(--accent);border-color:var(--accent);color:#15200b;box-shadow:none
+}
+main .calendar-grid button.selected i{background:#15200b}
+main .section-label,main .agenda-heading h2,main .month-nav h2,#detail h2{font-size:clamp(1.7rem,3vw,2.25rem);margin-bottom:14px}
+main .section-label:before,main .section-label:after{display:none}
+main .featured{scrollbar-color:#50663b var(--bg);gap:12px}
+main .feature,main .event,main .calendar-panel,#detail{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:none}
+main .feature{flex:1 0 180px}
+main .feature img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover}
+main .feature strong,main .event strong{font:800 15px/1.4 Manrope,system-ui,sans-serif}
+main .feature small,main .event small,main .results-line,main .options,#detail .subtitle{color:var(--muted)}
+main .workspace{margin-top:24px}
+main .agenda-heading{margin:0}
+main .search,main .options select{background:#11180f;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:0}
+main .search input{font-size:16px;min-width:0;color:var(--ink)}
+main #refresh{font-size:22px}
+main .filters{gap:7px}
+main .filters button{flex:1 0 auto}
+main .options{font-size:13px;flex-wrap:wrap}
+main .options select{padding:9px}
+main .timezone{max-width:100%}
+main input{accent-color:var(--accent)}
+main .day-group{padding:0;border:0;margin:26px 0}
+main .day-group:before{display:none}
+main .day-group h2{font:700 1.35rem/1.2 var(--heading);text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+main .event{padding:12px;gap:14px}
+main .event img{border-radius:12px;flex-shrink:0}
+main .duration:not(.ended){color:var(--accent);background:#253216;border-color:#485f2d}
+main .month-nav h2{margin:0;text-align:center}
+main .month-nav button{font-size:22px}
+main .calendar-grid button{background:#101510;color:var(--ink);border-radius:9px;min-width:0}
+main .calendar-grid button.today{border-color:var(--accent);color:var(--accent)}
+main .calendar-grid button.selected.today{color:#15200b}
+main :is(button,a):hover,main .search:focus-within{border-color:var(--accent)}
+main :focus-visible,#detail :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#detail::backdrop{background:#000c}
+#detail .close{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){
+ body>main{width:calc(100% - 32px)}
+ main .intro{padding:24px 0}
+ main .intro-note{font-size:13px}
+ main .intro nav{width:100%;gap:7px}
+ main .intro nav>a,main .intro #calendar-toggle{padding:9px;flex:auto;font-size:12px}
+ main .feature{flex:0 0 155px}
+ main .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .filters button{padding:7px 4px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+ main .filters button:last-child:nth-child(odd){grid-column:1/-1}
+ main .event{gap:9px;padding:10px}
+ main .event strong{font-size:14px;overflow-wrap:anywhere}
+ main .calendar-panel{padding:9px}
+ main .month-nav h2{font-size:1.3rem}
+ main .calendar-grid button{padding:4px;min-height:40px}
+ main .results-line{flex-wrap:wrap;gap:5px}
+}
