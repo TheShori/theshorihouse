@@ -1,4 +1,4 @@
-import {banquet} from './banquet.js';
+import {banquet,initBanquet} from './banquet.js?v=2';
 import {tr,localize} from './language.js?v=1';
 import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js?v=imm1';
 import {initImmunities} from './immunities.js?v=lang1';
@@ -22,6 +22,7 @@ function render(){
  const content=activePage?(activePage.id==='inicio'?'':`<div class="page-intro"><div class="container"><div class="breadcrumbs"><a href="#/inicio">Inicio</a> / ${esc(activePage.title)}</div><h1>${esc(activePage.title)}</h1><p>${esc(activePage.description)}</p></div></div>`)+(activePage.id==='banquete-2026'?banquet():'')+activePage.blocks.map(renderBlock).join(''):`<div class="error-box"><h1>No encontramos esa página.</h1><p>Puede que haya cambiado de nombre. Encontrarás las herramientas en el menú.</p><a class="btn" href="#/inicio">Volver al inicio</a></div>`;
  document.getElementById('app').innerHTML=`${s.notice?`<div class="announcement"><span>✦</span>${esc(s.notice)}</div>`:''}<header class="site-header"><div class="container header-inner"><a class="brand" href="#/inicio" aria-label="${esc(s.name)} · Inicio">${brand}</a><nav class="nav" id="site-nav" aria-label="Navegación principal">${data.navigation.map(n=>navItem(n,activePage?.id)).join('')}</nav><div class="header-actions"><button class="icon-btn" data-search aria-label="Buscar en la web">${icon('search')}</button><button class="icon-btn menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav" data-menu>${icon('menu')}</button></div></div></header><main id="contenido">${content}</main><footer class="site-footer"><div class="container"><div class="footer-main"><a class="brand" href="#/inicio">${brand}</a><p>${esc(s.footer)}</p><div class="footer-links">${anchor(s.youtube,'YouTube')}${anchor(s.contact,'Contacto')}${anchor(s.donate,'Apoya el proyecto')}<a href="./privacidad/">Privacidad y cookies</a></div></div><div class="footer-bottom"><p>© ${new Date().getFullYear()} ${esc(s.name)}. Comunidad independiente de fans.<br>Marvel Contest of Champions, sus personajes e imágenes pertenecen a sus respectivos titulares. Sin afiliación con Marvel o Kabam.</p><a href="./admin/">${icon('lock')}Administración</a></div></div></footer>${isPreview?'<div class="preview-pill">VISTA PREVIA · Los cambios todavía no son públicos</div>':''}`;
  localize();
+ document.querySelectorAll('.bq').forEach(initBanquet);
  const tools = document.querySelector('#contenido [data-block="herramientas"]');
  const adAnchor = activePage?.id === 'inicio' ? (tools?.nextElementSibling || document.querySelector('.site-footer')) : document.querySelector('.site-footer');
  if ((isPreview || s.adEnabled === true) && activePage && activePage.blocks.some(b=>!b.hidden)) {
