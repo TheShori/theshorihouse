@@ -1,3 +1,4 @@
+import {calculator,connect} from './banquet-calc.js';
 import {events,rewards,copy} from './banquet-data.js';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
@@ -12,13 +13,14 @@ function group(i,title,note=''){
   <td>${goal?`<strong>${text(4)} · ${fmt(total)}</strong>`:''}
   ${loot.map(([id,n])=>`<div><b>×${fmt(n)}</b> ${item(id)}</div>`).join('')}</td></tr>`;
  }).join('');
- return `<details class="bq-card" ${i===3?'open':''}><summary>${title} <span>${events[i].length}</span></summary>
+ return `<details class="bq-card" data-bq="${i}" ${i===3?'open':''}><summary>${title} <span>${events[i].length}</span></summary>
  ${note?`<p>${note}</p>`:''}
  <table><thead><tr><th>${text(rank?6:3)}</th><th>${text(5)}</th></tr></thead><tbody>${rows}</tbody></table></details>`;
 }
 export function banquet(){
  const elite='Bullseye · Mantis · Dazzler · Apocalypse · Sentinel · Shocker · Galan · Super-Skrull · Rintrah · Ebony Maw · Void · Thing';
  return `<section class="container bq">
+ ${calculator(lang)}
  <div class="bq-cost"><h2>${text(8)}</h2><p>${text(15)}</p>
  <table><thead><tr><th>${text(31)}</th><th>${text(9)}</th><th>${text(10)}</th><th>${text(11)}</th><th>Σ</th></tr></thead>
  <tbody>${[['Grace',15,5],[text(12),250,80],[text(13),300,100]].map(([name,n,p])=>`<tr><th>${name}</th><td>${n}</td><td>${n}</td><td>+${p}</td><td>${n+p}</td></tr>`).join('')}</tbody></table></div>
@@ -40,9 +42,10 @@ export function banquet(){
  <a href="https://playcontestofchampions.com/news/the-latverian-vaults-banquet-details/" target="_blank" rel="noopener">${text(22)} ↗</a></section>`;
 }
 export function initBanquet(root){
+ connect(root,lang);
  const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[.,]/g,'');
  const groups=[...root.querySelectorAll('details:has(table)')].map(el=>({el,open:el.open,rows:[...el.querySelectorAll('tbody tr')].map(row=>[row,normalize(row.textContent)])}));
- root.querySelector('input').oninput=e=>{
+ root.querySelector('input[type=search]').oninput=e=>{
   const q=normalize(e.target.value.trim());
   for(const g of groups){
    for(const [row,s] of g.rows)row.hidden=!s.includes(q);
