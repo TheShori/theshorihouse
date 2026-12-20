@@ -59,3 +59,11 @@
 .bc header{flex-wrap:wrap}
 .bc h2{font-size:1.55rem}
 }
+.bc [hidden]{display:none}
+.bc{scroll-margin-top:110px}
+.bc-modes,.bc-mini{display:flex;gap:8px;margin:16px 0}
+.bc-modes button,.bc-mini div{flex:1}
+.bc-modes button[aria-pressed=true]{color:#112009;background:var(--accent)}
+.bc-mini div{font-size:.77rem;display:flex;flex-direction:column;justify-content:space-between}
+.bc-mini b{font-size:1.25rem}
+.bc-pick{background:none;color:inherit;font:inherit;border:0;border-bottom:1px dashed currentColor;cursor:pointer;padding:5px 0}
