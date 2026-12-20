@@ -67,3 +67,13 @@
 .bc-mini div{font-size:.77rem;display:flex;flex-direction:column;justify-content:space-between}
 .bc-mini b{font-size:1.25rem}
 .bc-pick{background:none;color:inherit;font:inherit;border:0;border-bottom:1px dashed currentColor;cursor:pointer;padding:5px 0}
+.bc-awards{margin:0 0 16px;padding:12px 14px;min-width:0;background:#141d13;border:1px solid #43553d;border-radius:14px}
+.bc-awards legend{padding:0 6px;font:800 1.35rem var(--display);text-transform:uppercase}
+.bc-awards .bc-fields{margin:10px 0}
+.bc-awards label:first-child{color:#7dcaff}
+.bc-awards label:last-child{color:#ff9797}
+.bc-awards select{border-color:currentColor;padding:9px}
+.bc-awards select[name=greater]{border-color:#3979aa}
+.bc-awards select[name=superior]{border-color:#aa4646}
+.bc-award-total{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bc-award-total strong{font:800 1.5rem var(--display);color:var(--accent)}

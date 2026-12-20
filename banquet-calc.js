@@ -30,13 +30,20 @@ const labels=[
 'Cristales de premio|Reward crystals|Cristais de prêmio|Cristaux gagnés|Belohnungskristalle|Cristalli premio',
 'Packs opcionales · USD|Optional packs · USD|Pacotes opcionais · USD|Lots facultatifs · USD|Optionale Pakete · USD|Pacchetti opzionali · USD',
 'Estimación con un 50 % extra salvo Namor. Comprueba los precios en la tienda.|Estimated +50% except Namor. Check store prices.|Estimativa de +50% exceto Namor. Confira os preços na loja.|Estimation +50 % sauf Namor. Vérifie les prix en boutique.|Geschätzt +50 % außer Namor. Preise im Shop prüfen.|Stima +50% tranne Namor. Verifica i prezzi in negozio.',
-'Elige cualquier hito de las tablas para calcular lo que te falta. Sin puntos estimados de la torre ni de Accolades.|Select a milestone below to calculate the gap. No Tower or Accolades estimates.|Selecione uma meta para calcular o que falta. Sem estimativas da torre ou de Accolades.|Choisis un palier pour calculer le reste. Sans estimation Tour ou Accolades.|Wähle ein Ziel in der Tabelle. Ohne Schätzungen für Turm oder Accolades.|Seleziona un traguardo per calcolare quanto manca. Senza stime Torre o Accolades.'
+'Elige un hito de las tablas para calcular lo que te falta.|Select a milestone below to calculate the gap.|Selecione uma meta para calcular o que falta.|Choisis un palier pour calculer le reste.|Wähle ein Ziel in der Tabelle.|Seleziona un traguardo per calcolare quanto manca.',
+'Galardones 2026|Accolades 2026|Galardões 2026|Distinctions 2026|Auszeichnungen 2026|Riconoscimenti 2026',
+'Solo apertura · Hasta 5 de cada tipo|Opening only · Up to 5 of each|Só abertura · Até 5 de cada|Ouverture seule · 5 de chaque maximum|Nur Öffnung · Jeweils bis zu 5|Solo apertura · Fino a 5 per tipo',
+'Usar los 10|Use all 10|Usar os 10|Les 10|Alle 10|Usa tutti e 10'
 ].map(s=>s.split('|'));
 
 // The worksheet tests its bonus using the raw budget, but awards only whole purchases.
 const tiers=[[3600,2000],[3200,1900],[2800,1500],[2000,1400],[1600,1300],[800,900],[400,500]];
-export function estimate(units,doom,tower=700,reinvest=true){
- const bought=Math.floor(units/300), base=5*100+5*80+tower;
+export function accolades(greater,superior){
+ const count=n=>Math.min(5,Math.max(0,Math.floor(Number(n)||0)));
+ return count(greater)*80+count(superior)*100;
+}
+export function estimate(units,doom,tower=700,reinvest=true,awards=900){
+ const bought=Math.floor(units/300), base=awards+tower;
  const subtotal=units*4/3+doom+base;
  const bonus=reinvest?(tiers.find(([cut])=>subtotal>=cut)?.[1]??0):0;
  return {bought,bonus,free:base+bonus,total:bought*400+doom+base+bonus};
@@ -55,8 +62,8 @@ const packs=[['Peter Parker',499,225],['Star-Lord',999,465],['Tony Stark',2999,1
 const refunds=[3,1].flatMap(id=>events[id].flatMap(([min,,loot])=>loot
  .filter(([kind])=>kind===2||kind===4)
  .map(([kind,n])=>({id,min,kind,n})))).sort((a,b)=>a.min-b.min);
-export function simulate(units,tokens,alliance=true,reinvest=true){
- let total=Math.min(25,Math.max(0,Math.floor(tokens)))*400,left=units,bought=0,returned=0,crystals=0;
+export function simulate(units,tokens,alliance=true,reinvest=true,awards=0){
+ let total=Math.min(25,Math.max(0,Math.floor(tokens)))*400+awards,left=units,bought=0,returned=0,crystals=0;
  function spend(){
   const n=Math.floor(left/300);
   left-=n*300;bought+=n;total+=n*400;
@@ -88,6 +95,12 @@ export function calculator(lang){
  <header><h2>${t(0)}</h2><button type="reset">${t(9)}</button></header>
  <div class="bc-modes"><button type="button" aria-pressed="true">${t(21)}</button><button type="button" aria-pressed="false">${t(22)}</button></div>
  <div class="bc-fields">${field('units',t(1),0)}${field('tokens',t(2)+' · 0–25',0)}</div>
+ <fieldset class="bc-awards">
+ <legend>${t(30)}</legend>
+ <small>${t(31)}</small>
+ <div class="bc-fields">${['greater','superior'].map((key,i)=>`<label>${name(12+i)} · +${i?100:80} pts<select name="${key}">${[0,1,2,3,4,5].map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>`).join('')}</div>
+ <div class="bc-award-total"><button type="button" data-all>${t(32)}</button><strong>+<span data-out="awards"></span> pts</strong></div>
+ </fieldset>
  <div class="bc-total"><div aria-live="polite">${t(3)}<strong data-out="total"></strong></div>
  <div>${name(9)}<b data-out="paid"></b></div><div>Doomscrip<b data-out="doom"></b></div><div>${t(4)}<b data-out="free"></b></div></div>
  <div data-live class="bc-mini"><div>${t(25)}<b data-out="returned"></b></div><div>${t(26)}<b data-out="crystals"></b></div><div>${t(6)}<b data-out="balance"></b></div></div>
@@ -102,7 +115,7 @@ export function calculator(lang){
  <div data-sheet hidden class="bc-fields">${field('doom',t(18),0)}${field('tower',t(7),700)}</div>
  <label><input type="checkbox" name="reinvest" checked> ${t(8)}</label>
  <p>${t(19)} · <b data-out="bought"></b> × 300 · ${t(6)} · <b data-out="left"></b></p>
- <div data-sheet hidden><p>Accolades · 5 × 100 + 5 × 80 = 900 pts<br>${t(8)} · <b data-out="bonus"></b> pts</p>
+ <div data-sheet hidden><p>${t(30)} · <b data-out="sheetAwards"></b> pts<br>${t(8)} · <b data-out="bonus"></b> pts</p>
  <p>${t(16)}</p><p>${t(17)}</p><p>${t(20)}</p></div></details>
  <div class="bc-progress">${groups.map((id,i)=>`<div><strong>${name(i)}</strong><b data-out="count${id}"></b><progress max="${events[id].length}"></progress><small data-out="next${id}"></small></div>`).join('')}</div>
  <small>${t(15)}</small></form>`;
@@ -147,10 +160,12 @@ export function connect(root,lang){
   packs.forEach(([,price,n],i)=>{const q=read('pack'+i);cents+=price*q;packUnits+=n*q});
   put('usd','$'+(cents/100).toFixed(2));put('packUnits',packUnits);
   const u=read('units')+(sheet?0:read('earn')+packUnits),d=sheet?read('doom'):read('tokens')*400;
-  const args=[u,d,read('tower'),fields.reinvest.checked],live=[u,read('tokens'),fields.ally.checked,fields.reinvest.checked];
+  const awards=accolades(fields.greater.value,fields.superior.value);
+  put('awards',awards);put('sheetAwards',awards);
+  const args=[u,d,read('tower'),fields.reinvest.checked,awards],live=[u,read('tokens'),fields.ally.checked,fields.reinvest.checked,awards];
   const result=sheet?estimate(...args):simulate(...live);
   const {total,bought,left=u%300,returned=0,crystals=0,bonus=0}=result;
-  const free=sheet?result.free:crystals*100;
+  const free=sheet?result.free:crystals*100+awards;
   const gap=sheet?extra(read('target'),...args):remaining(read('target'),...live);
   Object.entries({total,bought,free,bonus,doom:d,paid:bought*400,left,balance:left,returned,crystals,extra:gap}).forEach(([k,v])=>put(k,v));
   groups.forEach((id,i)=>{
@@ -162,6 +177,10 @@ export function connect(root,lang){
    rows[i].forEach((r,j)=>r.classList.toggle('bc-met',j<count));
   });
  }
+ form.querySelector('[data-all]').onclick=()=>{
+  fields.greater.value=fields.superior.value='5';
+  update();
+ };
  form.oninput=update;
  form.onreset=()=>setTimeout(()=>mode(false),0);
  form.onsubmit=e=>e.preventDefault();
