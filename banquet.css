@@ -61,9 +61,8 @@
 }
 .bc [hidden]{display:none}
 .bc{scroll-margin-top:110px}
-.bc-modes,.bc-mini{display:flex;gap:8px;margin:16px 0}
-.bc-modes button,.bc-mini div{flex:1}
-.bc-modes button[aria-pressed=true]{color:#112009;background:var(--accent)}
+.bc-mini{display:flex;gap:8px;margin:16px 0}
+.bc-mini div{flex:1}
 .bc-mini div{font-size:.77rem;display:flex;flex-direction:column;justify-content:space-between}
 .bc-mini b{font-size:1.25rem}
 .bc-pick{background:none;color:inherit;font:inherit;border:0;border-bottom:1px dashed currentColor;cursor:pointer;padding:5px 0}
@@ -77,3 +76,6 @@
 .bc-awards select[name=superior]{border-color:#aa4646}
 .bc-award-total{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bc-award-total strong{font:800 1.5rem var(--display);color:var(--accent)}
+.bc-tower{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;margin-bottom:18px}
+.bc-tower small{padding-top:18px}
+@media(max-width:480px){.bc-tower{grid-template-columns:1fr;gap:6px}.bc-tower small{padding:0}}
