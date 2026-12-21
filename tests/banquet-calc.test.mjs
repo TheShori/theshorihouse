@@ -27,3 +27,27 @@ test('Torres · puntos opcionales, reinversión y objetivo',()=>{
  assert.equal(simulate(15000,25,true,true,900,700).total,33200);
  assert.equal(remaining(33600,15000,25,true,true,900,700),50);
 });
+import {offers,plan} from '../banquet-calc.js';
+test('Plan desde la puntuación actual, sin reutilizar hitos ya cobrados',()=>{
+ const p=plan(33600,0,0,true,true,0,0,30000);
+ assert.deepEqual(p,{points:33600,bought:9,opened:0,returned:0,gap:2700});
+ assert.equal(plan(33600,2700,0,true,true,0,0,30000).gap,0);
+ assert.equal(plan(33600,0,0,true,true,0,0,33600).bought,0);
+ assert.equal(plan(800,0,0,true,true,0,0,400).gap,300);
+ assert.equal(plan(1200,0,0,true,true,0,0,0).gap,300);
+ assert.equal(simulate(0,0,true,true,0,0,400).total,400);
+ for(const current of [0,399,800,2300,3600,16400,33200]){
+  for(const target of [400,1000,16400,33600]){
+   const args=[150,0,true,true,160,20,current];
+   assert.equal(plan(target,...args).gap,remaining(target,...args));
+  }
+ }
+});
+test('Packs en céntimos y cobertura del déficit',()=>{
+ assert.equal(offers(0).cents,0);
+ assert.equal(offers(300).cents,998);
+ assert.equal(offers(465).cents,999);
+ assert.equal(offers(2700).cents,5988);
+ assert.equal(offers(5115).cents,9999);
+ assert.ok(offers(302700).units>=302700);
+});

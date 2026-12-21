@@ -1,4 +1,4 @@
-import {calculator,connect} from './banquet-calc.js?v=4';
+import {calculator,connect} from './banquet-calc.js?v=5';
 import {events,rewards,copy} from './banquet-data.js';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
