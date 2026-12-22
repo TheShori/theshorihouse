@@ -1,5 +1,5 @@
-import {calculator,connect} from './banquet-calc.js?v=5';
-import {events,rewards,copy} from './banquet-data.js';
+import {calculator,connect} from './banquet-calc.js?v=6';
+import {events,rewards,copy} from './banquet-data.js?v=realm1';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
 const item=i=>rewards[i][lang]??rewards[i][0];
@@ -7,11 +7,17 @@ const fmt=new Intl.NumberFormat(document.documentElement.lang,{useGrouping:true}
 const list=ids=>ids.map(id=>typeof id==='number'?item(id):id).join(' · ');
 function group(i,title,note=''){
  const rank=i===2||i===4, shared=i===1||i===3;
- const rows=events[i].map(([min,total,loot])=>{
+ let iconIndex=0;
+ const rows=events[i].map(([min,total,loot],index)=>{
   const goal=shared&&total!==min;
-  return `<tr><th scope="row">${rank?min:fmt(min)}${rank?'':`<small>×${Math.ceil(min/400)}</small>`}</th>
+  return `<tr><th scope="row" ${i===3?`data-step="#${index+1}"`:''}>${rank?min:fmt(min)}${rank?'':`<small>×${Math.ceil(min/400)}</small>`}</th>
   <td>${goal?`<strong>${text(4)} · ${fmt(total)}</strong>`:''}
-  ${loot.map(([id,n])=>`<div><b>×${fmt(n)}</b> ${item(id)}</div>`).join('')}</td></tr>`;
+  ${loot.map(([id,n])=>{
+   const label=`<b>×${fmt(n)}</b> ${item(id)}`;
+   if(i!==3)return `<div>${label}</div>`;
+   const icon=iconIndex++;
+   return `<div class="realm-prize"><span aria-hidden="true" style="background-position:${icon%10*100/9}% ${Math.floor(icon/10)*10}%"></span><span>${label}</span></div>`;
+  }).join('')}</td></tr>`;
  }).join('');
  return `<details class="bq-card" data-bq="${i}" ${i===3?'open':''}><summary>${title} <span>${events[i].length}</span></summary>
  ${note?`<p>${note}</p>`:''}

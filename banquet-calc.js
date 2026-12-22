@@ -1,4 +1,4 @@
-import {events,copy} from './banquet-data.js';
+import {events,copy,rewards} from './banquet-data.js?v=realm1';
 const labels=[
 'Calculadora del Banquete|Banquet calculator|Calculadora do Banquete|Calculateur du Banquet|Bankett-Rechner|Calcolatore del Banchetto',
 'Runas disponibles|Available units|Unidades disponíveis|Unités disponibles|Verfügbare Einheiten|Unità disponibili',
@@ -117,7 +117,13 @@ export function calculator(lang){
  return `<form class="bc" autocomplete="off">
  <header><h2>${t(0)}</h2><button type="reset">${t(9)}</button></header>
  <div class="bc-fields">${field('current',t(29),0)}${field('units',t(1),0)}</div>
- <div class="bc-target"><label>${t(13)}<select name="target">${[[13600,'Wolverine (Weapon X)'],[16400,'Jessica Jones'],[26400,'Doctor Doom (Doomsday)'],[33600,'Hercules'],[75600,name(2)+' · 48'],[403600,name(2)+' · 108']].map(([n,s])=>`<option value="${n}" ${n===33600?'selected':''}>${s} · ${n.toLocaleString(document.documentElement.lang)}</option>`).join('')}</select></label>
+ <div class="bc-target"><label>${t(13)}<select name="target">
+ ${events[3].map(([points,,loot],i)=>{
+   const champion=loot.find(([id])=>[48,57,59].includes(id));
+   const label=champion?rewards[champion[0]][lang]:name(0);
+   return `<option value="${points}" ${points===33600?'selected':''}>#${i+1} · ${fmt(points)} · ${label}</option>`;
+ }).join('')}
+ ${[[13600,'Wolverine (Weapon X)'],[75600,name(2)+' · 48'],[403600,name(2)+' · 108']].map(([n,s])=>`<option value="${n}">${s} · ${fmt(n)}</option>`).join('')}</select></label>
  </div>
  <section class="bc-plan" aria-live="polite">
  <div class="bc-numbers"><div>${t(31)}<b data-out="need"></b></div><div>${t(14)}<b data-out="extra"></b></div><div>${t(32)}<b data-out="money"></b></div></div>
