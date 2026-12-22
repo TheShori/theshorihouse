@@ -21,3 +21,9 @@ test('Reino · objetivos del juego y recompensas de las capturas continuadas',()
  assert.equal(rows[24][2][0][0],59);
  assert.ok(rows[25][2].some(([id,n])=>id===58&&n===2));
 });
+test('Alianza · 24 mínimos y metas del juego, premios en orden del mosaico',()=>{
+ const rows=events[1];
+ assert.deepEqual(rows.map(r=>r[0]),[400,800,1600,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400,6800,7200,8000,8800,9600,10400,11200,12000,12800,13600]);
+ assert.deepEqual(rows.map(r=>r[1]/1000),[6,12,24,36,42,48,54,60,66,72,78,84,90,96,102,144,160,176,192,208,224,240,256,272]);
+ assert.deepEqual(rows.flatMap(r=>r[2].map(([id,n])=>[id,n])),[[2,1],[3,100],[4,275],[3,150],[2,1],[3,250],[4,275],[5,15000],[6,50],[7,4],[3,500],[8,10000],[9,1],[10,25],[11,4],[8,10000],[9,2],[7,8],[10,25],[12,6],[6,75],[10,25],[13,1],[14,1],[15,1],[16,1],[17,1]]);
+});

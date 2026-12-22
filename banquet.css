@@ -88,10 +88,11 @@
 .bc-plan small:not(:empty):not([hidden]),.bc-plan [data-basket]>div{display:block;margin-top:8px;line-height:1.55}
 .bc-plan [data-out=goal]{color:#ffcf77}
 @media(max-width:620px){.bc-numbers{grid-template-columns:1fr 1fr;font-size:.8rem}.bc-numbers>div:last-child{grid-column:1/-1}.bc-plan{padding:14px}}
-.bq-card[data-bq="3"] th[data-step]::before{content:attr(data-step);display:block;color:var(--muted);font-size:.8rem;margin-bottom:3px}
-.bq-card[data-bq="3"] .bc-met th[data-step]::before{content:'✓ ' attr(data-step);color:var(--accent)}
+.bq-card th[data-step]::before{content:attr(data-step);display:block;color:var(--muted);font-size:.8rem;margin-bottom:3px}
+.bq-card .bc-met th[data-step]::before{content:'✓ ' attr(data-step);color:var(--accent)}
 .realm-prize{display:flex;align-items:center;gap:12px;line-height:1.35}
 .realm-prize>span:first-child{width:48px;flex:none;aspect-ratio:1;background:url('./assets/realm.webp') no-repeat;background-size:1000% 1100%;border-radius:6px}
 .bq .realm-prize+.realm-prize{border-top:1px solid #ffffff0f;padding-top:8px;margin-top:8px}
 .bq td strong+.realm-prize{margin-top:12px}
 @media(max-width:600px){.realm-prize{gap:8px}.realm-prize>span:first-child{width:40px}}
+.bq-card[data-bq="1"] .realm-prize>span:first-child{background-image:url("./assets/alliance.webp");background-size:900% 300%}

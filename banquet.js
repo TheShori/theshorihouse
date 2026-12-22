@@ -1,4 +1,4 @@
-import {calculator,connect} from './banquet-calc.js?v=6';
+import {calculator,connect} from './banquet-calc.js?v=7';
 import {events,rewards,copy} from './banquet-data.js?v=realm1';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
@@ -10,13 +10,13 @@ function group(i,title,note=''){
  let iconIndex=0;
  const rows=events[i].map(([min,total,loot],index)=>{
   const goal=shared&&total!==min;
-  return `<tr><th scope="row" ${i===3?`data-step="#${index+1}"`:''}>${rank?min:fmt(min)}${rank?'':`<small>×${Math.ceil(min/400)}</small>`}</th>
+  return `<tr><th scope="row" ${shared?`data-step="#${index+1}"`:''}>${rank?min:fmt(min)}${rank?'':`<small>×${Math.ceil(min/400)}</small>`}</th>
   <td>${goal?`<strong>${text(4)} · ${fmt(total)}</strong>`:''}
   ${loot.map(([id,n])=>{
    const label=`<b>×${fmt(n)}</b> ${item(id)}`;
-   if(i!==3)return `<div>${label}</div>`;
-   const icon=iconIndex++;
-   return `<div class="realm-prize"><span aria-hidden="true" style="background-position:${icon%10*100/9}% ${Math.floor(icon/10)*10}%"></span><span>${label}</span></div>`;
+   if(!shared)return `<div>${label}</div>`;
+   const icon=iconIndex++,cols=i===1?9:10,rowsInSheet=i===1?3:11;
+   return `<div class="realm-prize"><span aria-hidden="true" style="background-position:${icon%cols*100/(cols-1)}% ${Math.floor(icon/cols)*100/(rowsInSheet-1)}%"></span><span>${label}</span></div>`;
   }).join('')}</td></tr>`;
  }).join('');
  return `<details class="bq-card" data-bq="${i}" ${i===3?'open':''}><summary>${title} <span>${events[i].length}</span></summary>

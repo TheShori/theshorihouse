@@ -121,9 +121,14 @@ export function calculator(lang){
  ${events[3].map(([points,,loot],i)=>{
    const champion=loot.find(([id])=>[48,57,59].includes(id));
    const label=champion?rewards[champion[0]][lang]:name(0);
-   return `<option value="${points}" ${points===33600?'selected':''}>#${i+1} · ${fmt(points)} · ${label}</option>`;
+   return `<option data-event="3" value="${points}" ${points===33600?'selected':''}>#${i+1} · ${fmt(points)} · ${label}</option>`;
  }).join('')}
- ${[[13600,'Wolverine (Weapon X)'],[75600,name(2)+' · 48'],[403600,name(2)+' · 108']].map(([n,s])=>`<option value="${n}">${s} · ${fmt(n)}</option>`).join('')}</select></label>
+ <optgroup label="${name(1)}">
+ ${events[1].map(([points,,loot],i)=>{
+   const [id,n]=loot.find(([id])=>id===15)??loot[0];
+   return `<option data-event="1" value="${points}">${name(1)} #${i+1} · ${fmt(points)} · ×${fmt(n)} ${rewards[id][lang]}</option>`;
+ }).join('')}</optgroup>
+ ${[[75600,name(2)+' · 48'],[403600,name(2)+' · 108']].map(([n,s])=>`<option value="${n}">${s} · ${fmt(n)}</option>`).join('')}</select></label>
  </div>
  <section class="bc-plan" aria-live="polite">
  <div class="bc-numbers"><div>${t(31)}<b data-out="need"></b></div><div>${t(14)}<b data-out="extra"></b></div><div>${t(32)}<b data-out="money"></b></div></div>
@@ -171,8 +176,9 @@ export function connect(root,lang){
   row.querySelector('th').firstChild.replaceWith(button);
   button.onclick=()=>{
    const select=fields.namedItem('target');
-   if(!Array.from(select.options).some(o=>+o.value===n))select.add(new Option(copy[i][lang]+' · '+fmt(n),n));
-   select.value=n;update();select.focus({preventScroll:true});form.scrollIntoView({block:'start'});
+   let option=Array.from(select.options).find(o=>+o.value===n&&Number(o.dataset.event||0)===id);
+   if(!option){option=new Option(copy[i][lang]+" · "+fmt(n),n);select.add(option);}
+   option.selected=true;update();select.focus({preventScroll:true});form.scrollIntoView({block:'start'});
   };
  }));
  function update(e){
@@ -202,7 +208,7 @@ export function connect(root,lang){
   });
   put('combined',cents?t(36)+' · '+usd(cents+offer.cents):'');
   put('route',current>=target?'':t(38)+' · '+fmt(route.points)+' pts · '+fmt(route.bought*300)+' '+unit+' · '+t(21)+' '+fmt(route.returned)+' · '+t(22)+' '+route.opened);
-  const collective=[1,3].map(id=>[id,events[id].find(r=>r[0]===target&&r[1]>target)]).filter(([,r])=>r);
+  const collective=[1,3].filter(id=>id===Number(fields.namedItem("target").selectedOptions[0].dataset.event)).map(id=>[id,events[id].find(r=>r[0]===target&&r[1]>target)]).filter(([,r])=>r);
   put('goal',collective.map(([id,r])=>t(37)+' · '+copy[id===1?1:0][lang]+' '+fmt(r[1])).join(' / '));
   form.querySelector('[data-prices]').hidden=!gap;
   Object.entries({total,bought,free,doom:d,paid:bought*400,left,balance:left,returned,crystals,extra:gap}).forEach(([k,v])=>put(k,v));
