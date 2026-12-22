@@ -96,3 +96,4 @@
 .bq td strong+.realm-prize{margin-top:12px}
 @media(max-width:600px){.realm-prize{gap:8px}.realm-prize>span:first-child{width:40px}}
 .bq-card[data-bq="1"] .realm-prize>span:first-child{background-image:url("./assets/alliance.webp");background-size:900% 300%}
+.realm-prize.realm-extra>span:first-child{background-image:url("./assets/realm27.webp");background-size:400% 100%}
