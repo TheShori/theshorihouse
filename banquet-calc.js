@@ -1,4 +1,4 @@
-import {events,copy,rewards} from './banquet-data.js?v=realm3';
+import {events,copy,rewards} from './banquet-data.js?v=realm4';
 const labels=[
 'Calculadora del Banquete|Banquet calculator|Calculadora do Banquete|Calculateur du Banquet|Bankett-Rechner|Calcolatore del Banchetto',
 'Runas disponibles|Available units|Unidades disponíveis|Unités disponibles|Verfügbare Einheiten|Unità disponibili',

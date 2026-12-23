@@ -1,5 +1,5 @@
-import {calculator,connect} from './banquet-calc.js?v=9';
-import {events,rewards,copy} from './banquet-data.js?v=realm3';
+import {calculator,connect} from './banquet-calc.js?v=10';
+import {events,rewards,copy} from './banquet-data.js?v=realm4';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
 const item=i=>rewards[i][lang]??rewards[i][0];
@@ -16,7 +16,7 @@ function group(i,title,note=''){
    const label=`<b>×${fmt(n)}</b> ${item(id)}`;
    if(!shared)return `<div>${label}</div>`;
    const icon=iconIndex++,cols=i===1?9:10,rowsInSheet=i===1?3:11;
-   if(i===3&&[26,27].includes(index))return `<div class="realm-prize realm-extra"><span aria-hidden="true" style="background-image:url(./assets/realm${index+1}.webp);background-position:${slot*100/3}% 0"></span><span>${label}</span></div>`;
+   if(i===3&&index>=26)return `<div class="realm-prize realm-extra"><span aria-hidden="true" style="background-image:url(./assets/realm${index+1}.webp);background-size:${loot.length*100}% 100%;background-position:${slot*100/Math.max(1,loot.length-1)}% 0"></span><span>${label}</span></div>`;
    return `<div class="realm-prize"><span aria-hidden="true" style="background-position:${icon%cols*100/(cols-1)}% ${Math.floor(icon/cols)*100/(rowsInSheet-1)}%"></span><span>${label}</span></div>`;
   }).join('')}</td></tr>`;
  }).join('');
