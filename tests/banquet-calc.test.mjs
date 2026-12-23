@@ -51,3 +51,13 @@ test('Packs en céntimos y cobertura del déficit',()=>{
  assert.equal(offers(5115).cents,9999);
  assert.ok(offers(302700).units>=302700);
 });
+import {bundles,euroPacks} from '../banquet-offers.js';
+test('Tienda española · precios, runas con bonus e inventario',()=>{
+ const eur=euroPacks(0);
+ assert.deepEqual(eur.map(p=>p.slice(1)),[[599,225],[999,465],[3499,1410],[5999,2400],[9999,5115]]);
+ assert.deepEqual(bundles.map(b=>b.items.filter(Boolean).length),[5,5,6,7,8]);
+ assert.deepEqual(bundles.map(b=>b.items[3]),[0,0,1,1,2]);
+ assert.deepEqual(bundles.map(b=>b.items[8]),[1,1,1,2,0]);
+ assert.equal(offers(300,eur).cents,999);
+ assert.equal(offers(5115,eur).cents,9999);
+});

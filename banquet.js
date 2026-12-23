@@ -1,4 +1,5 @@
-import {calculator,connect} from './banquet-calc.js?v=10';
+import {shop} from "./banquet-offers.js";
+import {calculator,connect} from './banquet-calc.js?v=11';
 import {events,rewards,copy} from './banquet-data.js?v=realm4';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
@@ -27,7 +28,7 @@ function group(i,title,note=''){
 export function banquet(){
  const elite='Bullseye · Mantis · Dazzler · Apocalypse · Sentinel · Shocker · Galan · Super-Skrull · Rintrah · Ebony Maw · Void · Thing';
  return `<section class="container bq">
- ${calculator(lang)}
+ ${shop(lang)}<div id="bo-main">${calculator(lang)}
  <div class="bq-cost"><h2>${text(8)}</h2><p>${text(15)}</p>
  <table><thead><tr><th>${text(31)}</th><th>${text(9)}</th><th>${text(10)}</th><th>${text(11)}</th><th>Σ</th></tr></thead>
  <tbody>${[['Grace',15,5],[text(12),250,80],[text(13),300,100]].map(([name,n,p])=>`<tr><th>${name}</th><td>${n}</td><td>${n}</td><td>+${p}</td><td>${n+p}</td></tr>`).join('')}</tbody></table></div>
@@ -46,10 +47,15 @@ export function banquet(){
  <h3>${text(20)}</h3><p>Vision · Kang · Thanos · Wolverine (Weapon X) · Jessica Jones · Scarlet Witch (Classic) · Dark Phoenix · Punisher · Spider-Man (Stark Enhanced) · Spider-Man 2099 · Masacre · ${list([35,13])}</p>
  <h3>Eidol 7★</h3><p>Isophyne · Lumatrix · Solvarch · Imperiosa<br>A1 / A2 · A3 (Sig. 20) · A4 (Sig. 100) · A5 / A6 (R6, Sig. 200)</p>
  <h3>${text(21)}</h3><p>7★ · First Appearance · Sig. 200 · A3<br>06/01/2027 — 05/01/2028 · 18:00 UTC</p></details>
- <a href="https://playcontestofchampions.com/news/the-latverian-vaults-banquet-details/" target="_blank" rel="noopener">${text(22)} ↗</a></section>`;
+ <a href="https://playcontestofchampions.com/news/the-latverian-vaults-banquet-details/" target="_blank" rel="noopener">${text(22)} ↗</a></div></section>`;
 }
 export function initBanquet(root){
  connect(root,lang);
+ const tabs=root.querySelectorAll(".bo-tabs button");
+ for(const tab of tabs)tab.onclick=()=>tabs.forEach(b=>{
+  b.setAttribute("aria-pressed",String(tab===b));
+  root.querySelector("#"+b.getAttribute("aria-controls")).hidden=tab!==b;
+ });
  const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[.,]/g,'');
  const groups=[...root.querySelectorAll('details:has(table)')].map(el=>({el,open:el.open,rows:[...el.querySelectorAll('tbody tr')].map(row=>[row,normalize(row.textContent)])}));
  root.querySelector('input[type=search]').oninput=e=>{

@@ -97,3 +97,18 @@
 @media(max-width:600px){.realm-prize{gap:8px}.realm-prize>span:first-child{width:40px}}
 .bq-card[data-bq="1"] .realm-prize>span:first-child{background-image:url("./assets/alliance.webp");background-size:900% 300%}
 .realm-prize.realm-extra>span:first-child{background-size:400% 100%}
+.bo-tabs{display:flex;gap:8px;margin:0 0 20px}
+.bo-tabs button{font:inherit;font-weight:800;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px clamp(8px,2vw,24px);background:var(--panel);color:var(--text)}
+.bo-tabs [aria-pressed=true]{background:var(--accent);color:#10170d;border-color:var(--accent)}
+.bo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,324px),1fr));gap:16px;align-items:start}
+.bo-grid article{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.bo-head,.bo-row{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.bo-head{background:linear-gradient(125deg,#2c411b,#131c13);padding:16px}
+.bq .bo-head h3{margin:0;color:var(--text);font:800 1.4rem var(--display);text-transform:uppercase;line-height:1.1}
+.bo-head b{font-size:1.45rem;color:var(--accent)}
+.bo-head span{background:url(assets/bq-packs.webp) no-repeat;background-size:500% 100%;width:30%;flex:none;aspect-ratio:180/146;border-radius:10px}
+.bo-row{border-top:1px solid var(--line);font-size:.92rem;line-height:1.25}
+.bo-row span{width:38px;aspect-ratio:1;flex:none;border-radius:8px;background:url(assets/bq-items.webp) no-repeat;background-size:900% 100%}
+.bo-row small{display:block;color:var(--muted);margin-top:4px}
+.bo-row b{margin-left:auto;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bc .bc-market{display:flex;align-items:center;gap:12px;margin:12px 0}.bc .bc-market select{width:auto;min-width:0}.bc label[hidden],.bq>div[hidden]{display:none!important}

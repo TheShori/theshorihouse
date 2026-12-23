@@ -1,3 +1,4 @@
+import {euroPacks} from './banquet-offers.js';
 import {events,copy,rewards} from './banquet-data.js?v=realm4';
 const labels=[
 'Calculadora del Banquete|Banquet calculator|Calculadora do Banquete|Calculateur du Banquet|Bankett-Rechner|Calcolatore del Banchetto',
@@ -45,7 +46,7 @@ export function accolades(greater,superior){
  const count=n=>Math.min(5,Math.max(0,Math.floor(Number(n)||0)));
  return count(greater)*80+count(superior)*100;
 }
-const packs=[['Peter Parker',499,225],['Star-Lord',999,465],['Tony Stark',2999,1410],['Black Panther',4999,2400],['Odin',9999,5115],['Namor',19999,7040]];
+const defaultPacks=[['Peter Parker',499,225],['Star-Lord',999,465],['Tony Stark',2999,1410],['Black Panther',4999,2400],['Odin',9999,5115],['Namor',19999,7040]];
 // Credit each eligible reward only once, including purchases funded by earlier rewards.
 const refunds=[3,1].flatMap(id=>events[id].flatMap(([min,,loot])=>loot
  .filter(([kind])=>kind===2||kind===4)
@@ -76,7 +77,7 @@ export function remaining(target,units,...args){
  return lo;
 }
 // Minimum cost to cover a deficit, using integer cents. Prefer more units at equal cost.
-export function offers(gap){
+export function offers(gap,packs=defaultPacks){
  const cost=[0],supply=[0],choice=[],counts=packs.map(()=>0);
  for(let need=1;need<=gap;need++){
   cost[need]=Infinity;
@@ -117,6 +118,7 @@ export function calculator(lang){
  return `<form class="bc" autocomplete="off">
  <header><h2>${t(0)}</h2><button type="reset">${t(9)}</button></header>
  <div class="bc-fields">${field('current',t(29),0)}${field('units',t(1),0)}</div>
+ <label class="bc-market">${t(23).split(' · ')[0]}<select name="market"><option value="EUR">EUR · España</option><option value="USD">USD</option></select></label>
  <div class="bc-target"><label>${t(13)}<select name="target">
  ${events[3].map(([points,,loot],i)=>{
    const champion=loot.find(([id])=>[48,57,59].includes(id));
@@ -134,7 +136,7 @@ export function calculator(lang){
  <div class="bc-numbers"><div>${t(31)}<b data-out="need"></b></div><div>${t(14)}<b data-out="extra"></b></div><div>${t(32)}<b data-out="money"></b></div></div>
  <strong data-out="advice"></strong><div data-basket></div>
  <small data-out="combined"></small><small data-out="route"></small><small data-out="goal"></small>
- <small data-prices>${t(24)} ${t(39)}</small>
+ <small data-prices><span data-notice></span> ${t(39)}</small>
  </section>
  <p>${t(30)}</p>
  <div class="bc-fields">${field('tokens',t(2)+' · 0–25',0)}${field('earn',t(20),0)}</div>
@@ -149,8 +151,8 @@ export function calculator(lang){
  <div>${name(9)}<b data-out="paid"></b></div><div>Doomscrip<b data-out="doom"></b></div><div>${t(4)}<b data-out="free"></b></div></div>
  <div data-live class="bc-mini"><div>${t(21)}<b data-out="returned"></b></div><div>${t(22)}<b data-out="crystals"></b></div><div>${t(6)}<b data-out="balance"></b></div></div>
  <div data-live><small>${t(25)}</small>
- <details><summary>${t(23)}</summary><p>${t(24)}</p>
- <div class="bc-fields">${packs.map(([name,cost,n],i)=>field('pack'+i,name+' · $'+(cost/100).toFixed(2)+' · '+fmt(n),0)).join('')}</div>
+ <details><summary>${t(23).split(' · ')[0]}</summary><p><span data-notice></span></p>
+ <div class="bc-fields">${defaultPacks.map((_,i)=>field('pack'+i,'<span data-price></span>',0)).join('')}</div>
  </details><p><b data-out="usd"></b> · <b data-out="packUnits"></b> ${name(9)}</p></div>
  <details><summary>${t(5)}</summary>
  <div data-live><label><input name="ally" type="checkbox" checked> ${t(19)}</label><p>1 token = ${fmt(10000)} Doomscrip · 400 pts</p></div>
@@ -166,8 +168,7 @@ export function connect(root,lang){
  const t=i=>labels[i][lang];
  const put=(key,v)=>form.querySelector('[data-out="'+key+'"]').textContent=typeof v==='number'?fmt(v):v;
  const read=k=>Math.min(99999999,Math.max(0,Math.floor(fields.namedItem(k).valueAsNumber||0)));
- const money=new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency:'USD',currencyDisplay:'code'});
- const usd=c=>money.format(c/100);
+
  const rows=groups.map(id=>[...root.querySelectorAll('[data-bq="'+id+'"] tbody tr')]);
  groups.forEach((id,i)=>rows[i].forEach((row,j)=>{
   const n=events[id][j][0],button=document.createElement('button');
@@ -183,9 +184,18 @@ export function connect(root,lang){
  }));
  function update(e){
   if(fields.tokens.value!==''&&e?.target===fields.tokens)fields.tokens.value=Math.min(read('tokens'),25);
+  const currency=fields.market.value;
+  const packs=currency==='EUR'?euroPacks(lang):defaultPacks;
+  const money=new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency});
+  const amount=c=>money.format(c/100);
+  form.querySelectorAll('[data-price]').forEach((el,i)=>{
+   el.parentElement.hidden=!packs[i];
+   if(packs[i])el.textContent=packs[i][0]+' · '+amount(packs[i][1])+' · '+fmt(packs[i][2]);
+  });
+  form.querySelectorAll('[data-notice]').forEach(el=>el.textContent=currency==='USD'?t(24):['Solo se cuentan las runas de cada pack, incluido el bonus web.','Only units including the web bonus count.','Só contam as unidades com bônus web.','Seules les unités avec bonus web comptent.','Nur Einheiten inklusive Webbonus zählen.','Contano solo le unità con bonus web.'][lang]);
   let cents=0,packUnits=0;
   packs.forEach(([,price,n],i)=>{const q=read('pack'+i);cents+=price*q;packUnits+=n*q});
-  put('usd','$'+(cents/100).toFixed(2));put('packUnits',packUnits);
+  put('usd',amount(cents));put('packUnits',packUnits);
   const u=read('units')+read('earn')+packUnits,d=read('tokens')*400,tower=read('tower');
   const awards=accolades(fields.greater.value,fields.superior.value);
   put('awards',awards);
@@ -194,8 +204,8 @@ export function connect(root,lang){
   const {total,bought,left,returned,crystals}=simulate(...inputs);
   const free=crystals*100+awards+tower;
   const route=plan(target,...inputs),gap=route.gap;
-  const offer=offers(gap);
-  put('need',route.bought);put('money',usd(offer.cents));
+  const offer=offers(gap,packs);
+  put('need',route.bought);put('money',amount(offer.cents));
   put('advice',current>=target?t(35):gap?t(33):t(34));
   const unit=copy[9][lang];
   const basket=form.querySelector('[data-basket]');
@@ -203,10 +213,10 @@ export function connect(root,lang){
   offer.counts.forEach((q,i)=>{
    if(!q)return;
    const line=document.createElement('div'),[title,cost,n]=packs[i];
-   line.textContent=q+' × '+title+' · '+fmt(n*q)+' '+unit+' · '+usd(cost*q);
+   line.textContent=q+' × '+title+' · '+fmt(n*q)+' '+unit+' · '+amount(cost*q);
    basket.append(line);
   });
-  put('combined',cents?t(36)+' · '+usd(cents+offer.cents):'');
+  put('combined',cents?t(36)+' · '+amount(cents+offer.cents):'');
   put('route',current>=target?'':t(38)+' · '+fmt(route.points)+' pts · '+fmt(route.bought*300)+' '+unit+' · '+t(21)+' '+fmt(route.returned)+' · '+t(22)+' '+route.opened);
   const collective=[1,3].filter(id=>id===Number(fields.namedItem("target").selectedOptions[0].dataset.event)).map(id=>[id,events[id].find(r=>r[0]===target&&r[1]>target)]).filter(([,r])=>r);
   put('goal',collective.map(([id,r])=>t(37)+' · '+copy[id===1?1:0][lang]+' '+fmt(r[1])).join(' / '));
