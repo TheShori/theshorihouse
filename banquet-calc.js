@@ -1,5 +1,5 @@
-import {euroPacks} from './banquet-offers.js?v=2';
-import {events,copy,rewards} from './banquet-data.js?v=realm4';
+import {euroPacks} from './banquet-offers.js?v=3';
+import {events,copy,rewards} from './banquet-data.js?v=realm5';
 const labels=[
 'Calculadora del Banquete|Banquet calculator|Calculadora do Banquete|Calculateur du Banquet|Bankett-Rechner|Calcolatore del Banchetto',
 'Runas disponibles|Available units|Unidades disponíveis|Unités disponibles|Verfügbare Einheiten|Unità disponibili',
@@ -49,7 +49,7 @@ export function accolades(greater,superior){
 const defaultPacks=[['Peter Parker',499,225],['Star-Lord',999,465],['Tony Stark',2999,1410],['Black Panther',4999,2400],['Odin',9999,5115],['Namor',19999,7040]];
 // Credit each eligible reward only once, including purchases funded by earlier rewards.
 const refunds=[3,1].flatMap(id=>events[id].flatMap(([min,,loot])=>loot
- .filter(([kind])=>kind===2||kind===4)
+ .filter(([kind])=>kind===2||kind===4||kind===119)
  .map(([kind,n])=>({id,min,kind,n})))).sort((a,b)=>a.min-b.min);
 export function simulate(units,tokens,alliance=true,reinvest=true,awards=0,tower=0,current=0){
  let total=Math.min(25,Math.max(0,Math.floor(tokens)))*400+awards+tower+current,left=units,bought=0,returned=0,crystals=0;

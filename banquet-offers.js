@@ -1,4 +1,4 @@
-import {copy,rewards} from './banquet-data.js?v=realm4';
+import {copy,rewards} from './banquet-data.js?v=realm5';
 // Spain web store. Price in cents. Items indexed as in bq-items.webp.
 export const bundles=[
  [599,150,75,250000,35,5,0,1,0,0,0],
