@@ -1,5 +1,5 @@
-import {shop} from "./banquet-offers.js";
-import {calculator,connect} from './banquet-calc.js?v=11';
+import {shop,initPremium} from "./banquet-offers.js?v=2";
+import {calculator,connect} from './banquet-calc.js?v=12';
 import {events,rewards,copy} from './banquet-data.js?v=realm4';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
@@ -51,6 +51,7 @@ export function banquet(){
 }
 export function initBanquet(root){
  connect(root,lang);
+ initPremium(root);
  const tabs=root.querySelectorAll(".bo-tabs button");
  for(const tab of tabs)tab.onclick=()=>tabs.forEach(b=>{
   b.setAttribute("aria-pressed",String(tab===b));

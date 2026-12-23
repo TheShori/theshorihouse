@@ -61,3 +61,11 @@ test('Tienda española · precios, runas con bonus e inventario',()=>{
  assert.equal(offers(300,eur).cents,999);
  assert.equal(offers(5115,eur).cents,9999);
 });
+import {premiumProgress,track} from '../banquet-offers.js';
+test('Premium Track · metas acumuladas y puntos de Reino',()=>{
+ assert.deepEqual(track.map(r=>r[0]),[25,50,100,150,200,250,300,350,400,450,500,550,600,650,700,800,900,1000]);
+ assert.deepEqual(premiumProgress(24),{count:0,realm:0,remaining:1});
+ assert.deepEqual(premiumProgress(100),{count:3,realm:620,remaining:50});
+ assert.deepEqual(premiumProgress(1000),{count:18,realm:6200,remaining:0});
+ assert.deepEqual(premiumProgress(1200),premiumProgress(1000));
+});

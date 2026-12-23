@@ -1,4 +1,4 @@
-import {euroPacks} from './banquet-offers.js';
+import {euroPacks} from './banquet-offers.js?v=2';
 import {events,copy,rewards} from './banquet-data.js?v=realm4';
 const labels=[
 'Calculadora del Banquete|Banquet calculator|Calculadora do Banquete|Calculateur du Banquet|Bankett-Rechner|Calcolatore del Banchetto',
