@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {events,rewards,copy} from '../banquet-data.js';
 test('Banquete · hitos y tramos de clasificación de Kabam',()=>{
- assert.deepEqual(events.map(rows=>rows.length),[108,24,16,27,20]);
- assert.deepEqual(events.map(rows=>rows.reduce((n,r)=>n+r[2].length,0)),[108,27,121,114,318]);
+ assert.deepEqual(events.map(rows=>rows.length),[108,24,16,28,20]);
+ assert.deepEqual(events.map(rows=>rows.reduce((n,r)=>n+r[2].length,0)),[108,27,121,118,318]);
  assert.deepEqual(events[1].at(-1).slice(0,2),[13600,272000]);
  assert.deepEqual(events[3].filter(([p,g])=>p!==g)[0].slice(0,2),[17280,3024000000]);
- assert.deepEqual(events[3].at(-1),[40800,6630000000,[[28,10000],[3,1000],[35,1],[9,5]]]);
+ assert.deepEqual(events[3].at(-2),[40800,6630000000,[[28,10000],[3,1000],[35,1],[9,5]]]);
+ assert.deepEqual(events[3].at(-1),[41760,6786000000,[[28,15000],[3,1500],[21,1],[47,2]]]);
  for(const rows of events)for(const [, ,loot] of rows)for(const [id,n] of loot)assert.ok(rewards[id]&&n>0);
  for(const line of [...rewards,...copy])assert.ok(line.length===6&&line.every(Boolean));
 });
@@ -15,7 +16,7 @@ test('Reino · objetivos del juego y recompensas de las capturas continuadas',()
  assert.deepEqual(rows.slice(17).map(([p,c,r])=>[p,c,r.length]),[
  [16400,16400,9],[17280,3024000000,4],[20640,3612000000,7],
  [23040,3984000000,9],[25920,4428000000,8],[28800,4860000000,6],
- [31680,5280000000,7],[33600,5600000000,1],[38400,6240000000,9],[40800,6630000000,4]]);
+ [31680,5280000000,7],[33600,5600000000,1],[38400,6240000000,9],[40800,6630000000,4],[41760,6786000000,4]]);
  assert.equal(rows.filter(([p])=>p<=28400).length,22);
  assert.ok(rows[21][2].some(([id])=>id===57));
  assert.equal(rows[24][2][0][0],59);
