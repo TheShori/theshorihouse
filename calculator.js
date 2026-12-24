@@ -122,7 +122,7 @@ export function initCalculator(root){
       <summary>¿Cómo se calcula el prestigio?</summary>
       <p>La media usa los 30 valores más altos. Si faltan campeones, se promedian solo los que has añadido. Puedes incluir un mismo campeón de 6★ y de 7★ una vez por rareza.</p>
       <p>Se usa el nivel máximo del rango, sin reliquias ni maestrías. x0 equivale a sin despertar. Las tablas de <a href="https://playcontestofchampions.com/academy/prestige-calculator/" target="_blank" rel="noopener">Kabam</a> van de 10 en 10. En x147 se toma el valor de x140 más el 70 % de la diferencia hasta x150 del mismo campeón, rareza y rango.</p>
-      <p>En 7★ se estima la subida de cada ascensión según el método de <a href="https://mcoc.gg/" target="_blank" rel="noopener">mcoc.gg</a>. En 6★ la ascensión no cambia el prestigio. El símbolo ≈ identifica estimaciones y medias que las incluyen.</p>
+      <p>En 7★ se estima el aumento de prestigio por ascensión. En 6★ la ascensión no cambia el prestigio. El símbolo ≈ identifica estimaciones y medias que las incluyen.</p>
       <p>Tu equipo se guarda en este navegador. Exporta una copia para llevarlo a otro dispositivo.</p>
     </details>`;
     root.addEventListener('error',e=>{if(e.target.matches('img'))e.target.remove()},true);
