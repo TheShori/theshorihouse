@@ -1,3 +1,4 @@
+import {measure} from './analytics.js';
 import {tr,localize} from './language.js?v=1';
 import {normalizeSite,esc} from './core.js?v=imm1';
 import {initCalculator} from './calculator.js?v=lang1';
@@ -29,3 +30,4 @@ if(state.preview){
  });
  parent.postMessage({type:'shori-preview-ready'},location.origin);
 }
+if(!state.preview)measure(state.pageId);

@@ -63,7 +63,7 @@ try{
    for(const a of doc.querySelectorAll('a[href^="#"]'))a.href=location.href.split('#')[0]+a.getAttribute('href');
   }
   const state=doc.createElement('script');state.id='sh-house-state';state.type='application/json';state.textContent=JSON.stringify({site,pageId,preview,house:house.href}).replace(/</g,'\\u003c');doc.body.append(state);
-  const shell=doc.createElement('script');shell.type='module';shell.src=new URL('tool-shell.js?v=lang1',house).href;doc.body.append(shell);
+  const shell=doc.createElement('script');shell.type='module';shell.src=new URL('tool-shell.js?v=ga1',house).href;doc.body.append(shell);
   document.open();document.write('<!doctype html>'+doc.documentElement.outerHTML);document.close();
  }
 }catch(error){document.getElementById('tool-status').textContent=error.name==='TimeoutError'?'La herramienta está tardando en responder. Recarga la página para volver a intentarlo.':error.message;const retry=document.createElement('button');retry.className='btn';retry.textContent='Volver a intentar';retry.onclick=()=>location.reload();document.querySelector('main').append(retry)}
