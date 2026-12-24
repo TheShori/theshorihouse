@@ -1,6 +1,6 @@
-import {shop,initPremium} from "./banquet-offers.js?v=4";
-import {calculator,connect} from './banquet-calc.js?v=14';
-import {events,rewards,copy} from './banquet-data.js?v=realm6';
+import {shop,initPremium} from "./banquet-offers.js?v=5";
+import {calculator,connect} from './banquet-calc.js?v=15';
+import {events,rewards,copy} from './banquet-data.js?v=realm7';
 const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
 const item=i=>rewards[i][lang]??rewards[i][0];

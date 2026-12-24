@@ -1,5 +1,5 @@
 import {measure} from './analytics.js';
-import {banquet,initBanquet} from './banquet.js?v=16';
+import {banquet,initBanquet} from './banquet.js?v=17';
 import {tr,localize} from './language.js?v=1';
 import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js?v=imm1';
 import {initImmunities} from './immunities.js?v=lang1';
