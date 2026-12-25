@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {events,rewards,copy} from '../banquet-data.js';
 test('Banquete · hitos y tramos de clasificación de Kabam',()=>{
- assert.deepEqual(events.map(rows=>rows.length),[108,24,16,33,20]);
- assert.deepEqual(events.map(rows=>rows.reduce((n,r)=>n+r[2].length,0)),[108,27,121,135,318]);
+ assert.deepEqual(events.map(rows=>rows.length),[108,24,16,37,20]);
+ assert.deepEqual(events.map(rows=>rows.reduce((n,r)=>n+r[2].length,0)),[108,27,121,139,318]);
  assert.deepEqual(events[1].at(-1).slice(0,2),[13600,272000]);
  assert.deepEqual(events[3].filter(([p,g])=>p!==g)[0].slice(0,2),[17280,3024000000]);
  assert.deepEqual(events[3][26],[40800,6630000000,[[28,10000],[3,1000],[35,1],[9,5]]]);
@@ -13,6 +13,7 @@ test('Banquete · hitos y tramos de clasificación de Kabam',()=>{
  assert.deepEqual(events[3][30],[46200,7715000000,[[119,3],[22,1],[21,1]]]);
  assert.deepEqual(events[3][31],[48000,8000000000,[[119,3],[27,500],[58,2],[3,2500],[55,100]]]);
  assert.deepEqual(events[3][32],[49920,8304000000,[[119,3],[120,2]]]);
+ assert.deepEqual(events[3].slice(33),[[50400,8380000000,[[119,1]]],[50880,8456000000,[[119,1]]],[51360,8532000000,[[23,1]]],[51840,8608000000,[[121,1]]]]);
  for(const rows of events)for(const [, ,loot] of rows)for(const [id,n] of loot)assert.ok(rewards[id]&&n>0);
  for(const line of [...rewards,...copy])assert.ok(line.length===6&&line.every(Boolean));
 });
@@ -21,7 +22,7 @@ test('Reino · objetivos del juego y recompensas de las capturas continuadas',()
  assert.deepEqual(rows.slice(17).map(([p,c,r])=>[p,c,r.length]),[
  [16400,16400,9],[17280,3024000000,4],[20640,3612000000,7],
  [23040,3984000000,9],[25920,4428000000,8],[28800,4860000000,6],
- [31680,5280000000,7],[33600,5600000000,1],[38400,6240000000,9],[40800,6630000000,4],[41760,6786000000,4],[43200,7230000000,5],[44640,7561000000,2],[46200,7715000000,3],[48000,8000000000,5],[49920,8304000000,2]]);
+ [31680,5280000000,7],[33600,5600000000,1],[38400,6240000000,9],[40800,6630000000,4],[41760,6786000000,4],[43200,7230000000,5],[44640,7561000000,2],[46200,7715000000,3],[48000,8000000000,5],[49920,8304000000,2],[50400,8380000000,1],[50880,8456000000,1],[51360,8532000000,1],[51840,8608000000,1]]);
  assert.equal(rows.filter(([p])=>p<=28400).length,22);
  assert.ok(rows[21][2].some(([id])=>id===57));
  assert.equal(rows[24][2][0][0],59);
@@ -32,4 +33,11 @@ test('Alianza · 24 mínimos y metas del juego, premios en orden del mosaico',()
  assert.deepEqual(rows.map(r=>r[0]),[400,800,1600,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400,6800,7200,8000,8800,9600,10400,11200,12000,12800,13600]);
  assert.deepEqual(rows.map(r=>r[1]/1000),[6,12,24,36,42,48,54,60,66,72,78,84,90,96,102,144,160,176,192,208,224,240,256,272]);
  assert.deepEqual(rows.flatMap(r=>r[2].map(([id,n])=>[id,n])),[[2,1],[3,100],[4,275],[3,150],[2,1],[3,250],[4,275],[5,15000],[6,50],[7,4],[3,500],[8,10000],[9,1],[10,25],[11,4],[8,10000],[9,2],[7,8],[10,25],[12,6],[6,75],[10,25],[13,1],[14,1],[15,1],[16,1],[17,1]]);
+});
+test('Reino · cada hito adicional dispone de imágenes',async()=>{
+ const {readFileSync}=await import('node:fs');
+ for(let n=27;n<=events[3].length;n++){
+  const image=readFileSync(new URL('../assets/realm'+n+'.webp',import.meta.url));
+  assert.equal(image.toString('ascii',8,12),'WEBP');
+ }
 });
