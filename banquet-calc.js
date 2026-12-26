@@ -1,5 +1,5 @@
-import {euroPacks} from './banquet-offers.js?v=9';
-import {events,copy,rewards} from './banquet-data.js?v=realm11';
+import {euroPacks} from './banquet-offers.js?v=10';
+import {events,copy,rewards} from './banquet-data.js?v=realm12';
 const labels=[
 'Calculadora del Banquete|Banquet calculator|Calculadora do Banquete|Calculateur du Banquet|Bankett-Rechner|Calcolatore del Banchetto',
 'Runas disponibles|Available units|Unidades disponíveis|Unités disponibles|Verfügbare Einheiten|Unità disponibili',
