@@ -128,7 +128,7 @@ export const rewards=[
 ["Cristal de Banquete Superior","Superior Banquet Grace Crystal","Cristal de Banquete Superior","Cristal de banquet supérieur +","Überlegener Bankettkristall","Cristallo banchetto superiore"],
 ["Selector de fichas de ascensión de campeón","Champion Ascension Token Selector","Seletor de fichas de ascensão de campeão","Sélecteur de jetons d’ascension de champion","Auswahl für Champion-Aufstiegsmarken","Selettore di gettoni di ascensione del campione"],
 ["Selector de personajes de 7★ de 2025","2025 7★ Champion Selector","Seletor de personagens de 7★ de 2025","Sélecteur de champions 7★ de 2025","7★-Champion-Auswahl 2025","Selettore di campioni da 7★ del 2025"],
-["Selector de personajes de 7★","7★ Champion Selector","Seletor de personagens de 7★","Sélecteur de champions 7★","7★-Champion-Auswahl","Selettore di campioni da 7★"]
+["Selector de Criminales Curtidos de 7★ · Kingpin o Absorbing Man","7★ Hardened Criminals Selector · Kingpin or Absorbing Man","Seletor de Criminosos Experientes de 7★ · Kingpin ou Absorbing Man","Sélecteur de criminels endurcis 7★ · Kingpin ou Absorbing Man","7★-Auswahl für abgebrühte Kriminelle · Kingpin oder Absorbing Man","Selettore di criminali incalliti da 7★ · Kingpin o Absorbing Man"]
 ];
 export const copy=[
 ["Reino","Realm","Reino","Royaume","Reich","Regno"],
