@@ -56,7 +56,7 @@ export async function insertAd(settings, pageId, preview, anchor) {
   const slot = getSlot(settings, pageId);
   if (!demo && (!slot || preview || window.self !== window.top ||
       location.origin !== 'https://www.theshorihouse.com' ||
-      !['/', '/index.html', '/tool.html'].includes(location.pathname))) return;
+      area !== 'home' || !['/', '/index.html','/inicio/'].includes(location.pathname))) return;
 
   const box = document.createElement('aside');
   box.id = 'house-placement';

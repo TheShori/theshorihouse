@@ -1,3 +1,4 @@
+import {publicUrl} from './routes.js';
 import {measure} from './analytics.js';
 import {tr,localize} from './language.js?v=1';
 import {normalizeSite,esc} from './core.js?v=imm1';
@@ -7,7 +8,7 @@ localize();
 const menu=document.getElementById('sh-menu'),nav=document.getElementById('sh-house-nav');
 menu.onclick=()=>{const open=nav.classList.toggle('sh-open');menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')};
 const search=document.getElementById('sh-search'),input=document.getElementById('sh-search-input');
-function searchPages(){const q=input.value.toLocaleLowerCase('es');document.getElementById('sh-search-results').innerHTML=state.site.pages.filter(p=>([p.title,p.description,tr(p.title),tr(p.description)].join(' ')).toLocaleLowerCase('es').includes(q)).map(p=>`<a href="${esc(new URL((state.preview?'?preview=1':'')+'#/'+p.id,state.house).href)}"><strong>${esc(p.title)}</strong><small>${esc(p.description)}</small></a>`).join('')||'<p>No hay resultados.</p>'}
+function searchPages(){const q=input.value.toLocaleLowerCase('es');document.getElementById('sh-search-results').innerHTML=state.site.pages.filter(p=>([p.title,p.description,tr(p.title),tr(p.description)].join(' ')).toLocaleLowerCase('es').includes(q)).map(p=>`<a href="${esc(state.preview?new URL('?preview=1#/'+p.id,state.house).href:publicUrl(p.id))}"><strong>${esc(p.title)}</strong><small>${esc(p.description)}</small></a>`).join('')||'<p>No hay resultados.</p>'}
 document.getElementById('sh-search-open').onclick=()=>{searchPages();search.showModal();input.focus()};document.getElementById('sh-search-close').onclick=()=>search.close();input.oninput=searchPages;search.addEventListener('click',e=>{if(e.target===search)search.close()});
 for(const host of document.querySelectorAll('.sh-house-content')){
  const root=host.shadowRoot;if(!root)continue;
@@ -17,7 +18,7 @@ for(const host of document.querySelectorAll('.sh-house-content')){
   if(state.preview){const block=e.target.closest('[data-block]');if(block&&!e.target.closest('a,button,input,select'))parent.postMessage({type:'shori-select-block',id:block.dataset.block},location.origin)}
  });
 }
-if (state.preview || state.site.settings.adEnabled === true) {
+if (state.preview) {
   import('./monetization.js').then(m=>m.insertAd(state.site.settings, state.pageId, state.preview, document.getElementById('sh-house-footer'))).catch(()=>{});
 }
 if(state.preview){

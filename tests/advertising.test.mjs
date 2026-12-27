@@ -93,3 +93,15 @@ test('Si la red falla o cambia la sección, el contenido se mantiene sin huecos'
   await insertAd(enabled,'inicio',false,anchor);
   assert.equal(current.length,0);
 });
+test('La publicidad real queda fuera de las herramientas incluso con el bloque configurado',async t=>{
+ const {insertAd}=await import('../monetization.js?guard');
+ const {anchor,scripts,current}=browser(t);
+ for(const id of ['prestigio','tier-list','calendario','prestigio-calculadora']){
+  for(const path of ['/tool.html','/'+id+'/','/']){
+   location.pathname=path;
+   await insertAd(enabled,id,false,anchor);
+  }
+ }
+ assert.equal(scripts.length,0);
+ assert.equal(current.length,0);
+});

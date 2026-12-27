@@ -48,10 +48,10 @@ function adPanel(s) {
     <h3>3. Añade tu bloque</h3>
     <p>En Anuncios → Por bloque de anuncios, crea uno de display adaptable. Copia el número de <b>data-ad-slot</b>. Deja desactivados los anuncios automáticos de Google para respetar estas ubicaciones.</p>
     ${number('Bloque principal','adSlot','El identificador del bloque es distinto del ID de editor.')}
-    ${number('Bloque de herramientas (opcional)','adToolSlot','Si lo dejas vacío se usará el principal.')}
-    <h3>4. Elige las ubicaciones</h3>
-    ${check('Portada, después de las herramientas','adHome',s.adHome!==false,'settings')}
-    ${check('Al final de Tier List, Calendario, Prestigio y Calculadora','adTools',s.adTools!==false,'settings')}
+
+    <h3>4. Ubicación</h3><p>Solo se admite publicidad en la portada con contenido editorial. Las herramientas, hojas, páginas de navegación y pantallas de carga quedan fuera.</p>
+    ${check('Portada, después de la guía de decisiones','adHome',s.adHome!==false,'settings')}
+
     <button class="ghost" data-action="ad-demo">Ver ejemplo sin anuncios reales</button>
     <div class="ad-switch">${check('Activar publicidad','adEnabled',s.adEnabled===true,'settings')}</div>
     <p>Usa <b>Publicar cambios</b> para aplicar la configuración. Para pausar, desmarca la última casilla y publica de nuevo.</p>
@@ -128,7 +128,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(action==='upload-image')await uploadImage(el.dataset.imageKey,el.dataset.imageScope);
  else if(action==='live')window.open('../','_blank','noopener');
  else if(action==='ad-demo'){
-  if(site.settings.adHome===false && site.settings.adTools===false){toast('Elige al menos una ubicación.');return}
+  if(site.settings.adHome===false){toast('Elige al menos una ubicación.');return}
   saveDraft();
   const target=site.settings.adHome===false?'prestigio-calculadora':'inicio';
   window.open('../?preview=1&adDemo=1#/'+target,'_blank','noopener');
