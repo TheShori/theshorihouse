@@ -4,7 +4,7 @@ if(skip)skip.href=location.href.split('#')[0]+'#contenido';
 const initialPage=document.documentElement.dataset.page||'inicio';
 const guide=document.getElementById('sh-guide');
 import {measure} from './analytics.js';
-import {banquet,initBanquet} from './banquet.js?v=23';
+import {banquet,initBanquet} from './banquet.js?v=24';
 import {tr,localize} from './language.js?v=1';
 import {esc,safeUrl,normalizeSite,youtubeEmbed,DRAFT_KEY} from './core.js?v=imm1';
 import {initImmunities} from './immunities.js?v=lang1';

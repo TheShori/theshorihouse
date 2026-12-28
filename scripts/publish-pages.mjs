@@ -29,7 +29,7 @@ for(const page of pages){
  .replace(/<title>.*?<\/title>/,'<title>'+esc(title)+' · TheShori MCOC</title>')
  .replace(/<meta name="description"[^>]+>/,'<meta name="description" content="'+esc(heading+' '+advice.split('. ')[0])+'.">')
  .replace(/<div id="app">.*?<\/noscript>/,()=>body)
- .replace(/app\.js\?v=\w+/,native?'native-tool.js?v=guide1':'app.js?v=guide1');
+ .replace(/app\.js\?v=\w+/,native?'native-tool.js?v=guide1':id==='banquete-2026'?'app.js?v=realm14':'app.js?v=guide1');
  mkdirSync(id,{recursive:true});
  write(id+'/index.html',id==='inicio'?html.replace('<base href="./">','<base href="../">'):html);
  if(id==='inicio')write('index.html',html);

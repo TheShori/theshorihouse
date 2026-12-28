@@ -1,7 +1,8 @@
-import {shop,initPremium} from "./banquet-offers.js?v=11";
-import {calculator,connect} from './banquet-calc.js?v=21';
-import {events,rewards,copy} from './banquet-data.js?v=realm13';
-const lang=['es','en','pt','fr','it','de'].indexOf(document.documentElement.lang);
+import './language.js?v=1';
+import {shop,initPremium} from "./banquet-offers.js?v=12";
+import {calculator,connect} from './banquet-calc.js?v=22';
+import {events,rewards,copy} from './banquet-data.js?v=realm14';
+const lang=['es','en','pt','fr','de','it'].indexOf(document.documentElement.lang);
 const text=i=>copy[i][lang]??copy[i][0];
 const item=i=>rewards[i][lang]??rewards[i][0];
 const fmt=new Intl.NumberFormat(document.documentElement.lang,{useGrouping:true}).format;
