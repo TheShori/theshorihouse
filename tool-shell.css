@@ -31,6 +31,7 @@ html[data-house-tool] body{display:block!important;margin:0}
 [data-house-tool=tiers] #tiersContainer{min-width:0!important;max-width:none!important}
 [data-house-tool=tiers] #sidebarBench{height:auto!important;overflow:visible!important;align-self:flex-start}
 @media(min-width:1024px){[data-house-tool=tiers] #sidebarBench{position:sticky;top:0}}
+@media(min-width:1024px){[data-house-tool=tiers] #tiersContainer>section>div:first-child{position:sticky;top:0;z-index:10}}
 [data-house-tool=tiers] #sidebarBench>div,[data-house-tool=tiers] #sidebarBench .drop-zone{flex:none!important;overflow:visible!important}
 [data-house-tool=tiers] .char-card{min-width:0}
 [data-house-tool=tiers] .char-card>span{min-width:0;overflow-wrap:anywhere;white-space:normal}
